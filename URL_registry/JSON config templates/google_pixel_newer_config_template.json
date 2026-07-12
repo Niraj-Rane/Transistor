@@ -1,0 +1,38 @@
+{
+  "url": "https://support.google.com/pixelphone/answer/7158570",
+  "formats": ["markdown"],
+  "waitFor": 1000,
+  "actions": [
+    {
+      "type": "wait",
+      "milliseconds": 2000
+    },
+    {
+      "type": "click",
+      "selector": "#{{PHONE_ID}}"
+    },
+    {
+      "type": "wait",
+      "milliseconds": 2000
+    },
+    {
+      "type": "screenshot",
+      "fullPage": true
+    },
+    {
+      "type": "executeJavascript",
+      "script": "var btn=document.querySelector('#{{PHONE_ID}}'); var content=btn?.parentElement.nextElementSibling.querySelector('.zippy-content'); if(content){ document.body.innerHTML=content.outerHTML; document.body.style.margin='0'; }"
+    },
+    {
+      "type": "wait",
+      "milliseconds": 500
+    },
+    {
+      "type": "screenshot",
+      "fullPage": true
+    }
+  ],
+  "onlyMainContent": false,
+  "blockAds": true,
+  "timeout": 60000
+}

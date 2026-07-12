@@ -1,0 +1,194 @@
+[
+  {
+    "model_name": "iPhone 3GS",
+    "url": "https://support.apple.com/en-in/112307"
+  },
+  {
+    "model_name": "iPhone 4s",
+    "url": "https://support.apple.com/en-in/112004"
+  },
+  {
+    "model_name": "iPhone 5",
+    "url": "https://support.apple.com/en-in/112016"
+  },
+  {
+    "model_name": "iPhone 5s",
+    "url": "https://support.apple.com/en-in/111973"
+  },
+  {
+    "model_name": "iPhone 5c",
+    "url": "https://support.apple.com/en-in/111917"
+  },
+  {
+    "model_name": "iPhone 6",
+    "url": "https://support.apple.com/en-in/111954"
+  },
+  {
+    "model_name": "iPhone 6 Plus",
+    "url": "https://support.apple.com/en-in/111940"
+  },
+  {
+    "model_name": "iPhone 6s",
+    "url": "https://support.apple.com/en-in/111952"
+  },
+  {
+    "model_name": "iPhone 6s Plus",
+    "url": "https://support.apple.com/en-in/111996"
+  },
+  {
+    "model_name": "iPhone SE (1st generation)",
+    "url": "https://support.apple.com/en-in/112005"
+  },
+  {
+    "model_name": "iPhone 7",
+    "url": "https://support.apple.com/en-in/111943"
+  },
+  {
+    "model_name": "iPhone 7 Plus",
+    "url": "https://support.apple.com/en-in/111953"
+  },
+  {
+    "model_name": "iPhone 8",
+    "url": "https://support.apple.com/en-in/111976"
+  },
+  {
+    "model_name": "iPhone 8 Plus",
+    "url": "https://support.apple.com/en-in/111950"
+  },
+  {
+    "model_name": "iPhone X",
+    "url": "https://support.apple.com/en-in/111864"
+  },
+  {
+    "model_name": "iPhone XR",
+    "url": "https://support.apple.com/en-in/111868"
+  },
+  {
+    "model_name": "iPhone XS",
+    "url": "https://support.apple.com/en-in/111881"
+  },
+  {
+    "model_name": "iPhone XS Max",
+    "url": "https://support.apple.com/en-in/111880"
+  },
+  {
+    "model_name": "iPhone 11",
+    "url": "https://support.apple.com/en-in/111865"
+  },
+  {
+    "model_name": "iPhone 11 Pro",
+    "url": "https://support.apple.com/en-in/111879"
+  },
+  {
+    "model_name": "iPhone 11 Pro Max",
+    "url": "https://support.apple.com/en-in/111878"
+  },
+  {
+    "model_name": "iPhone SE (2nd generation)",
+    "url": "https://support.apple.com/en-in/111882"
+  },
+  {
+    "model_name": "iPhone 12",
+    "url": "https://support.apple.com/en-in/111876"
+  },
+  {
+    "model_name": "iPhone 12 mini",
+    "url": "https://support.apple.com/en-in/111877"
+  },
+  {
+    "model_name": "iPhone 12 Pro",
+    "url": "https://support.apple.com/en-in/111875"
+  },
+  {
+    "model_name": "iPhone 12 Pro Max",
+    "url": "https://support.apple.com/en-in/111874"
+  },
+  {
+    "model_name": "iPhone 13",
+    "url": "https://support.apple.com/en-in/111872"
+  },
+  {
+    "model_name": "iPhone 13 mini",
+    "url": "https://support.apple.com/en-in/111873"
+  },
+  {
+    "model_name": "iPhone 13 Pro",
+    "url": "https://support.apple.com/en-in/111871"
+  },
+  {
+    "model_name": "iPhone 13 Pro Max",
+    "url": "https://support.apple.com/en-in/111870"
+  },
+  {
+    "model_name": "iPhone SE (3rd generation)",
+    "url": "https://support.apple.com/en-in/111866"
+  },
+  {
+    "model_name": "iPhone 14",
+    "url": "https://support.apple.com/en-in/111850"
+  },
+  {
+    "model_name": "iPhone 14 Plus",
+    "url": "https://support.apple.com/en-in/111854"
+  },
+  {
+    "model_name": "iPhone 14 Pro",
+    "url": "https://support.apple.com/en-in/111849"
+  },
+  {
+    "model_name": "iPhone 14 Pro Max",
+    "url": "https://support.apple.com/en-in/111846"
+  },
+  {
+    "model_name": "iPhone 15",
+    "url": "https://support.apple.com/en-in/111831"
+  },
+  {
+    "model_name": "iPhone 15 Plus",
+    "url": "https://support.apple.com/en-in/111830"
+  },
+  {
+    "model_name": "iPhone 15 Pro",
+    "url": "https://support.apple.com/en-in/111829"
+  },
+  {
+    "model_name": "iPhone 15 Pro Max",
+    "url": "https://support.apple.com/en-in/111828"
+  },
+  {
+    "model_name": "iPhone 16",
+    "url": "https://support.apple.com/en-in/121029"
+  },
+  {
+    "model_name": "iPhone 16 Plus",
+    "url": "https://support.apple.com/en-in/121030"
+  },
+  {
+    "model_name": "iPhone 16 Pro",
+    "url": "https://support.apple.com/en-in/121031"
+  },
+  {
+    "model_name": "iPhone 16 Pro Max",
+    "url": "https://support.apple.com/en-in/121032"
+  },
+  {
+    "model_name": "iPhone 16e",
+    "url": "https://support.apple.com/en-in/122208"
+  },
+  {
+    "model_name": "iPhone Air",
+    "url": "https://support.apple.com/en-in/125092"
+  },
+  {
+    "model_name": "iPhone 17",
+    "url": "https://support.apple.com/en-in/125089"
+  },
+  {
+    "model_name": "iPhone 17 Pro",
+    "url": "https://support.apple.com/en-in/125090"
+  },
+  {
+    "model_name": "iPhone 17 Pro Max",
+    "url": "https://support.apple.com/en-in/125091"
+  }
+]

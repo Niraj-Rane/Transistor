@@ -1,0 +1,26 @@
+{
+  "url": "{{URL}}",
+  "formats": ["markdown"],
+  "waitFor": 2000,
+  "actions": [
+    {
+      "type": "wait",
+      "milliseconds": 2000
+    },
+    {
+      "type": "executeJavascript",
+      "script": "const selectors=['.sec-navbar-sticky','.product-nav']; selectors.forEach(sel=>{ document.querySelectorAll(sel).forEach(e=>e.remove()); });"
+    },
+    {
+      "type": "wait",
+      "milliseconds": 2000
+    },
+    {
+      "type": "screenshot",
+      "fullPage": true
+    }
+  ],
+  "onlyMainContent": true,
+  "blockAds": true,
+  "timeout": 60000
+}

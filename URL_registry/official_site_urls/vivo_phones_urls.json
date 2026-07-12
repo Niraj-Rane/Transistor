@@ -1,0 +1,678 @@
+[
+    {
+        "model_name": "X Fold3 Pro 5G",
+        "url": "https://www.vivo.com/in/products/param/xfold3pro"
+    },
+    {
+        "model_name": "X Fold5 5G",
+        "url": "https://www.vivo.com/in/products/param/x-fold5"
+    },
+    {
+        "model_name": "X21 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=1"
+    },
+    {
+        "model_name": "X50 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=182"
+    },
+    {
+        "model_name": "X50 Pro 5G",
+        "url": "https://www.vivo.com/en/products/param/x50pro"
+    },
+    {
+        "model_name": "X60 5G",
+        "url": "https://www.vivo.com/en/products/param/x60"
+    },
+    {
+        "model_name": "X60 Pro 5G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=240"
+    },
+    {
+        "model_name": "X60 Pro+ 5G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=246"
+    },
+    {
+        "model_name": "X70 Pro 5G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=294"
+    },
+    {
+        "model_name": "X70 Pro+ 5G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=297"
+    },
+    {
+        "model_name": "X80 5G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=406"
+    },
+    {
+        "model_name": "X80 Pro 5G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=405"
+    },
+    {
+        "model_name": "X90 5G",
+        "url": "https://www.vivo.com/in/products/param/x90"
+    },
+    {
+        "model_name": "X90 Pro 5G",
+        "url": "https://www.vivo.com/in/products/param/x90-pro"
+    },
+    {
+        "model_name": "X100 5G",
+        "url": "https://www.vivo.com/in/products/param/x100"
+    },
+    {
+        "model_name": "X100 Pro 5G",
+        "url": "https://www.vivo.com/in/products/param/x100-pro"
+    },
+    {
+        "model_name": "X200 5G",
+        "url": "https://www.vivo.com/in/products/param/x200"
+    },
+    {
+        "model_name": "X200 FE 5G",
+        "url": "https://www.vivo.com/in/products/param/x200-fe"
+    },
+    {
+        "model_name": "X200 Pro 5G",
+        "url": "https://www.vivo.com/in/products/param/x200-pro"
+    },
+    {
+        "model_name": "X200T 5G",
+        "url": "https://www.vivo.com/in/products/param/x200t"
+    },
+    {
+        "model_name": "X300 5G",
+        "url": "https://www.vivo.com/in/products/param/x300"
+    },
+    {
+        "model_name": "X300 Pro 5G",
+        "url": "https://www.vivo.com/in/products/param/x300-pro"
+    },
+    {
+        "model_name": "V5 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=29"
+    },
+    {
+        "model_name": "V5 Plus 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=20"
+    },
+    {
+        "model_name": "V5s 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=19"
+    },
+    {
+        "model_name": "V7 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=30"
+    },
+    {
+        "model_name": "V7+ 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=14"
+    },
+    {
+        "model_name": "V9 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=4"
+    },
+    {
+        "model_name": "V9 Pro 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=52"
+    },
+    {
+        "model_name": "V9 Youth 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=6"
+    },
+    {
+        "model_name": "V11 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=3"
+    },
+    {
+        "model_name": "V11 Pro 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=2"
+    },
+    {
+        "model_name": "V15 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=82"
+    },
+    {
+        "model_name": "V15 Pro 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=73"
+    },
+    {
+        "model_name": "V17 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=136"
+    },
+    {
+        "model_name": "V17 Pro 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=112"
+    },
+    {
+        "model_name": "V19 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=156"
+    },
+    {
+        "model_name": "V20 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=202"
+    },
+    {
+        "model_name": "V20 Pro 5G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=215"
+    },
+    {
+        "model_name": "V20 SE 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=210"
+    },
+    {
+        "model_name": "V21 5G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=251"
+    },
+    {
+        "model_name": "V21e 5G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=266"
+    },
+    {
+        "model_name": "V23 5G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=319"
+    },
+    {
+        "model_name": "V23 Pro 5G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=324"
+    },
+    {
+        "model_name": "V23e 5G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=362"
+    },
+    {
+        "model_name": "V25 5G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=442"
+    },
+    {
+        "model_name": "V25 Pro 5G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=437"
+    },
+    {
+        "model_name": "V27 5G",
+        "url": "https://www.vivo.com/in/products/param/v27"
+    },
+    {
+        "model_name": "V27 Pro 5G",
+        "url": "https://www.vivo.com/in/products/param/v27-pro"
+    },
+    {
+        "model_name": "V29 5G",
+        "url": "https://www.vivo.com/in/products/param/v29"
+    },
+    {
+        "model_name": "V29 Pro 5G",
+        "url": "https://www.vivo.com/in/products/param/v29-pro"
+    },
+    {
+        "model_name": "V29e 5G",
+        "url": "https://www.vivo.com/in/products/param/v29e"
+    },
+    {
+        "model_name": "V30 5G",
+        "url": "https://www.vivo.com/in/products/param/v30"
+    },
+    {
+        "model_name": "V30 Pro 5G",
+        "url": "https://www.vivo.com/in/products/param/v30-pro"
+    },
+    {
+        "model_name": "V30e 5G",
+        "url": "https://www.vivo.com/in/products/param/v30e"
+    },
+    {
+        "model_name": "V40 5G",
+        "url": "https://www.vivo.com/in/products/param/v40"
+    },
+    {
+        "model_name": "V40 Pro 5G",
+        "url": "https://www.vivo.com/in/products/param/v40-pro"
+    },
+    {
+        "model_name": "V40e 5G",
+        "url": "https://www.vivo.com/in/products/param/v40e"
+    },
+    {
+        "model_name": "V50 5G",
+        "url": "https://www.vivo.com/in/products/param/v50"
+    },
+    {
+        "model_name": "V50e 5G",
+        "url": "https://www.vivo.com/in/products/param/v50e"
+    },
+    {
+        "model_name": "V60 5G",
+        "url": "https://www.vivo.com/in/products/param/v60"
+    },
+    {
+        "model_name": "V60e 5G",
+        "url": "https://www.vivo.com/in/products/param/v60e"
+    },
+    {
+        "model_name": "V70 5G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=802"
+    },
+    {
+        "model_name": "V70 Elite 5G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=804"
+    },
+    {
+        "model_name": "Y01 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=385"
+    },
+    {
+        "model_name": "Y1s 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=213"
+    },
+    {
+        "model_name": "Y02t 4G",
+        "url": "https://www.vivo.com/in/products/param/y02t"
+    },
+    {
+        "model_name": "Y3s 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=307"
+    },
+    {
+        "model_name": "Y11 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=145"
+    },
+    {
+        "model_name": "Y12 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=95"
+    },
+    {
+        "model_name": "Y12s 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=230"
+    },
+    {
+        "model_name": "Y15 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=92"
+    },
+    {
+        "model_name": "Y15c 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=396"
+    },
+    {
+        "model_name": "Y15s 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=315"
+    },
+    {
+        "model_name": "Y16 4G",
+        "url": "https://www.vivo.com/in/products/param/y16"
+    },
+    {
+        "model_name": "Y17 4G",
+        "url": "https://www.vivo.com/in/products/param/y17"
+    },
+    {
+        "model_name": "Y17s 4G",
+        "url": "https://www.vivo.com/in/products/param/y17s"
+    },
+    {
+        "model_name": "Y18 4G",
+        "url": "https://www.vivo.com/in/products/param/y18"
+    },
+    {
+        "model_name": "Y18e 4G",
+        "url": "https://www.vivo.com/in/products/param/y18e"
+    },
+    {
+        "model_name": "Y18i 4G",
+        "url": "https://www.vivo.com/in/products/param/y18i"
+    },
+    {
+        "model_name": "Y18t 4G",
+        "url": "https://www.vivo.com/in/products/param/y18t"
+    },
+    {
+        "model_name": "Y19 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=124"
+    },
+    {
+        "model_name": "Y19 5G",
+        "url": "https://www.vivo.com/in/products/param/y19-5g"
+    },
+    {
+        "model_name": "Y19e 4G",
+        "url": "https://www.vivo.com/in/products/param/y19e"
+    },
+    {
+        "model_name": "Y19s 5G",
+        "url": "https://www.vivo.com/in/products/param/y19s-5g"
+    },
+    {
+        "model_name": "Y20 4G",
+        "url": "https://www.vivo.com/in/products/param/y20"
+    },
+    {
+        "model_name": "Y20A 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=224"
+    },
+    {
+        "model_name": "Y20G 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=236"
+    },
+    {
+        "model_name": "Y20i 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=196"
+    },
+    {
+        "model_name": "Y20T 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=305"
+    },
+    {
+        "model_name": "Y21 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=284"
+    },
+    {
+        "model_name": "Y21T 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=320"
+    },
+    {
+        "model_name": "Y21A 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=363"
+    },
+    {
+        "model_name": "Y21e 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=354"
+    },
+    {
+        "model_name": "Y21G 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=382"
+    },
+    {
+        "model_name": "Y22 4G",
+        "url": "https://www.vivo.com/in/products/param/y22"
+    },
+    {
+        "model_name": "Y27 4G",
+        "url": "https://www.vivo.com/in/products/param/y27"
+    },
+    {
+        "model_name": "Y28 5G",
+        "url": "https://www.vivo.com/in/products/param/y28"
+    },
+    {
+        "model_name": "Y28e 5G",
+        "url": "https://www.vivo.com/in/products/param/y28e-5g"
+    },
+    {
+        "model_name": "Y28s 5G",
+        "url": "https://www.vivo.com/in/products/param/y28s-5g"
+    },
+    {
+        "model_name": "Y29 5G",
+        "url": "https://www.vivo.com/in/products/param/y29-5g"
+    },
+    {
+        "model_name": "Y30 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=172"
+    },
+    {
+        "model_name": "Y31 4G",
+        "url": "https://www.vivo.com/in/products/param/y31"
+    },
+    {
+        "model_name": "Y31 5G",
+        "url": "https://www.vivo.com/in/products/param/y31-5g"
+    },
+    {
+        "model_name": "Y31 Pro 5G",
+        "url": "https://www.vivo.com/in/products/param/y31-pro-5g"
+    },
+    {
+        "model_name": "Y33s 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=288"
+    },
+    {
+        "model_name": "Y33T 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=334"
+    },
+    {
+        "model_name": "Y35 4G",
+        "url": "https://www.vivo.com/in/products/param/y35"
+    },
+    {
+        "model_name": "Y36 4G",
+        "url": "https://www.vivo.com/in/products/param/y36"
+    },
+    {
+        "model_name": "Y39 5G",
+        "url": "https://www.vivo.com/in/products/param/y39-5g"
+    },
+    {
+        "model_name": "Y50 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=168"
+    },
+    {
+        "model_name": "Y51 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=218"
+    },
+    {
+        "model_name": "Y51A 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=228"
+    },
+    {
+        "model_name": "Y53 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=40"
+    },
+    {
+        "model_name": "Y53s 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=274"
+    },
+    {
+        "model_name": "Y56 5G",
+        "url": "https://www.vivo.com/in/products/param/y56-5g"
+    },
+    {
+        "model_name": "Y58 5G",
+        "url": "https://www.vivo.com/in/products/param/y58"
+    },
+    {
+        "model_name": "Y66 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=32"
+    },
+    {
+        "model_name": "Y69 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=12"
+    },
+    {
+        "model_name": "Y71 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=8"
+    },
+    {
+        "model_name": "Y72 5G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=270"
+    },
+    {
+        "model_name": "Y73 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=261"
+    },
+    {
+        "model_name": "Y75 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=399"
+    },
+    {
+        "model_name": "Y75 5G",
+        "url": "https://www.vivo.com/in/products/param/y755g"
+    },
+    {
+        "model_name": "Y81 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=46"
+    },
+    {
+        "model_name": "Y81i 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=57"
+    },
+    {
+        "model_name": "Y83 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=31"
+    },
+    {
+        "model_name": "Y83 Pro 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=45"
+    },
+    {
+        "model_name": "Y90 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=100"
+    },
+    {
+        "model_name": "Y91 (Qualcomm) 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=67"
+    },
+    {
+        "model_name": "Y91 (Mediatek) 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=67"
+    },
+    {
+        "model_name": "Y91i 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=79"
+    },
+    {
+        "model_name": "Y93 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=62"
+    },
+    {
+        "model_name": "Y95 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=56"
+    },
+    {
+        "model_name": "Y100 5G",
+        "url": "https://www.vivo.com/in/products/param/y100"
+    },
+    {
+        "model_name": "Y100A 5G",
+        "url": "https://www.vivo.com/in/products/param/y100a"
+    },
+    {
+        "model_name": "Y200 5G",
+        "url": "https://www.vivo.com/in/products/param/y200"
+    },
+    {
+        "model_name": "Y200 Pro 5G",
+        "url": "https://www.vivo.com/in/products/param/y200-pro"
+    },
+    {
+        "model_name": "Y200e 5G",
+        "url": "https://www.vivo.com/in/products/param/y200e"
+    },
+    {
+        "model_name": "Y300 5G",
+        "url": "https://www.vivo.com/in/products/param/y300-5g"
+    },
+    {
+        "model_name": "Y300 Plus 5G",
+        "url": "https://www.vivo.com/in/products/param/y300-plus-5g"
+    },
+    {
+        "model_name": "Y400 5G",
+        "url": "https://www.vivo.com/in/products/param/y400-5g"
+    },
+    {
+        "model_name": "Y400 Pro 5G",
+        "url": "https://www.vivo.com/in/products/param/y400-pro-5g"
+    },
+    {
+        "model_name": "T1 4G",
+        "url": "https://www.vivo.com/in/products/param/t1"
+    },
+    {
+        "model_name": "T1 5G",
+        "url": "https://www.vivo.com/in/products/param/t15g"
+    },
+    {
+        "model_name": "T1 Pro 5G",
+        "url": "https://www.vivo.com/in/products/param/t1pro5g"
+    },
+    {
+        "model_name": "T1x 4G",
+        "url": "https://www.vivo.com/in/products/param/t1x"
+    },
+    {
+        "model_name": "T2 5G",
+        "url": "https://www.vivo.com/in/products/param/t2-5g"
+    },
+    {
+        "model_name": "T2 Pro 5G",
+        "url": "https://www.vivo.com/in/products/param/t2pro-5g"
+    },
+    {
+        "model_name": "T2x 5G",
+        "url": "https://www.vivo.com/in/products/param/t2x-5g"
+    },
+    {
+        "model_name": "T3 5G",
+        "url": "https://www.vivo.com/in/products/param/t3-5g"
+    },
+    {
+        "model_name": "T3 Lite 5G",
+        "url": "https://www.vivo.com/in/products/param/t3-lite-5g"
+    },
+    {
+        "model_name": "T3 Pro 5G",
+        "url": "https://www.vivo.com/in/products/param/t3-pro-5g"
+    },
+    {
+        "model_name": "T3 Ultra 5G",
+        "url": "https://www.vivo.com/in/products/param/t3-ultra"
+    },
+    {
+        "model_name": "T3x 5G",
+        "url": "https://www.vivo.com/in/products/param/t3x-5g"
+    },
+    {
+        "model_name": "T4 5G",
+        "url": "https://www.vivo.com/in/products/param/t4-5g"
+    },
+    {
+        "model_name": "T4 Lite 5G",
+        "url": "https://www.vivo.com/in/products/param/t4-lite-5g"
+    },
+    {
+        "model_name": "T4 Pro 5G",
+        "url": "https://www.vivo.com/in/products/param/t4-pro"
+    },
+    {
+        "model_name": "T4 Ultra 5G",
+        "url": "https://www.vivo.com/in/products/param/t4-ultra"
+    },
+    {
+        "model_name": "T4R 5G",
+        "url": "https://www.vivo.com/in/products/param/t4r"
+    },
+    {
+        "model_name": "T4x 5G",
+        "url": "https://www.vivo.com/in/products/param/t4x-5g"
+    },
+    {
+        "model_name": "NEX 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=17"
+    },
+    {
+        "model_name": "S1 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=105"
+    },
+    {
+        "model_name": "S1 Pro 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=130"
+    },
+    {
+        "model_name": "Z1 Pro 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=97"
+    },
+    {
+        "model_name": "Z1X 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=108"
+    },
+    {
+        "model_name": "Z10 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=16"
+    },
+    {
+        "model_name": "U10 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=120"
+    },
+    {
+        "model_name": "U20 4G",
+        "url": "https://www.vivo.com/in/product/productSpecification?id=132"
+    }
+]

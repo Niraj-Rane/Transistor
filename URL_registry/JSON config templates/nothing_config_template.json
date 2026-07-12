@@ -1,0 +1,60 @@
+{
+  "url": "{{URL}}",
+  "actions": [
+    {
+      "type": "wait",
+      "milliseconds": 5000
+    },
+    {
+      "type": "executeJavascript",
+      "script": "Array.from(document.querySelectorAll('button')).find(b => b.innerText.trim() === 'Stay on')?.click();"
+    },
+    {
+      "type": "wait",
+      "milliseconds": 2000
+    },
+    {
+      "type": "screenshot",
+      "fullPage": true
+    },
+    {
+      "type": "executeJavascript",
+      "script": "var el=[...document.querySelectorAll('h4.type-body')].find(e=>e.textContent.trim()==='Specs'); if(el){ var clickable = el.closest('button, div'); clickable?.click(); }"
+    },
+    {
+      "type": "wait",
+      "selector": "button[title='Open section']"
+    },
+    {
+      "type": "wait",
+      "milliseconds": 2000
+    },
+    {
+      "type": "executeJavascript",
+      "script": "document.querySelectorAll('button[title=\"Open section\"]').forEach(b=>b.click());"
+    },
+    {
+      "type": "wait",
+      "milliseconds": 2000
+    },
+    {
+      "type": "executeJavascript",
+      "script": "var c=document.querySelector('.hide-scrollbar.fixed'); if(c){ document.body.innerHTML=c.outerHTML; document.body.style.margin='0'; }"
+    },
+    {
+      "type": "wait",
+      "milliseconds": 1000
+    },
+    {
+      "type": "screenshot",
+      "fullPage": true
+    }
+  ],
+  "formats": [
+    "markdown"
+  ],
+  "timeout": 60000,
+  "waitFor": 1000,
+  "blockAds": true,
+  "onlyMainContent": false
+}

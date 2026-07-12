@@ -1,0 +1,7 @@
+allowBuilds:
+  unrs-resolver: set this to true or false
+# pnpm settings (pnpm 10+/11 read build-script approvals from here, not package.json).
+# Whitelist the one transitive build script that the eslint/next toolchain pulls in,
+# so `pnpm install` / `pnpm dev` don't fail the deps-status check.
+onlyBuiltDependencies:
+  - unrs-resolver

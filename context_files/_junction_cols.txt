@@ -1,0 +1,444 @@
+=== mobile_specs.body_features ===
+  body_id SERIAL PRIMARY KEY,
+  model_id INTEGER NOT NULL UNIQUE,
+  -- Dimensions
+  length DECIMAL(5,2),  -- in mm (e.g., 159.90)
+  breadth DECIMAL(5,2),  -- in mm (e.g., 76.70)
+  height DECIMAL(5,2),   -- in mm (e.g., 8.25)
+  length_folded DECIMAL(5,2),
+  breadth _folded DECIMAL(5,2),
+  height _folded DECIMAL(5,2),
+  weight DECIMAL(6,2),   -- in grams (e.g., 221.00)
+  -- Build & Design
+  build TEXT,  -- "Glass front (Gorilla Glass Victus 2), aluminum frame, glass back"
+  buttons TEXT,  -- "Power button (Right), Volume rocker (Right), Action button (Left)"
+  colors TEXT CHECK (length(trim(colors)) > 0),  -- "Black Titanium, White Titanium, Blue Titanium, Natural Titanium"
+  -- Stylus Support
+  has_stylus BOOLEAN DEFAULT FALSE,
+  stylus_features TEXT,  -- "S Pen included, 4096 pressure levels, Air Actions"
+  -- Additional Features
+  other_features TEXT,  -- "Foldable hinge, MagSafe compatible, Ceramic Shield"
+  -- Metadata
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  -- Foreign Key
+  CONSTRAINT fk_body_phone
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  -- Constraints
+  CONSTRAINT chk_length CHECK (length > 0 AND length <= 500),
+  CONSTRAINT chk_breadth CHECK (breadth > 0 AND breadth <= 500),
+  CONSTRAINT chk_height CHECK (height > 0 AND height <= 100),
+  CONSTRAINT chk_weight CHECK (weight > 0 AND weight <= 1000),
+  CONSTRAINT chk_stylus_logic CHECK ((has_stylus = FALSE AND stylus_features IS NULL) OR (has_stylus = TRUE AND stylus_features IS NOT NULL))
+
+=== mobile_specs.camera_lens_specs ===
+  lens_id SERIAL PRIMARY KEY,
+  model_id INTEGER NOT NULL,
+  -- Lens Type (FK to lookup)
+  lens_type_id INTEGER,
+  -- Sensor Information
+  sensor_model VARCHAR(100),  -- "Sony IMX989", "Samsung ISOCELL GN3"
+  sensor_type VARCHAR(100),   -- "CMOS", "BSI CMOS", "Stacked CMOS"
+  -- Resolution
+  megapixels DECIMAL(4,1),  -- 200.0 MP, 50.0 MP, 12.0 MP
+  -- Sensor Size (Dual columns for UI and sorting)
+  sensor_size_denominator DECIMAL(5,2),  -- 1.33, 1.56 (for UI display as "1/1.33")
+  sensor_size_decimal DECIMAL(6,4),      -- 0.7518, 0.6410 (for sorting - bigger sensor)
+  -- Pixel Specifications
+  pixel_size DECIMAL(3,2),  -- in micrometers (μm) e.g., 2.40, 1.22
+  -- Aperture
+  aperture DECIMAL(3,1),  -- f/1.8 = 1.8, f/2.4 = 2.4 (lower is better)
+  -- Focal Length and Field of View
+  focal_length SMALLINT,  -- in mm (24, 50, 200)
+  fov SMALLINT,  -- Field of View in degrees (120, 85, 23)
+  -- Zoom Capabilities
+  digital_zoom_capacity DECIMAL(4,1),  -- 100x, 200x
+  optical_zoom_capacity DECIMAL(4,1),  -- 3x, 5x, 10x (for telephoto/periscope)
+  -- Autofocus (FK to lookup)
+  autofocus_type_id INTEGER,
+  is_macro_capable BOOLEAN DEFAULT FALSE,
+  -- Lens-specific Features
+  lens_features TEXT,  -- "Quad Pixel Binning, Telemacro mode, Zeiss T* coating"
+  -- Metadata
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  -- Foreign Keys
+  CONSTRAINT fk_lens_phone
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  CONSTRAINT fk_lens_type
+  FOREIGN KEY (lens_type_id)
+  REFERENCES mobile_specs.lookup_lens_types(lens_type_id)
+  ON DELETE SET NULL
+  ON UPDATE CASCADE,
+  CONSTRAINT fk_lens_autofocus
+  FOREIGN KEY (autofocus_type_id)
+  REFERENCES mobile_specs.lookup_autofocus_types(autofocus_id)
+  ON DELETE SET NULL
+  ON UPDATE CASCADE,
+  -- Constraints
+  CONSTRAINT chk_megapixels CHECK (megapixels > 0 AND megapixels <= 999.9),
+  CONSTRAINT chk_sensor_size_consistency CHECK (
+  sensor_size_denominator IS NULL
+  OR sensor_size_decimal IS NULL
+  OR abs(sensor_size_decimal - (1 / sensor_size_denominator)) < 0.01
+  ),
+  CONSTRAINT chk_sensor_size_denominator CHECK (sensor_size_denominator IS NULL OR (sensor_size_denominator > 0 AND sensor_size_denominator <= 10)),
+  CONSTRAINT chk_sensor_size_decimal CHECK (sensor_size_decimal IS NULL OR (sensor_size_decimal > 0 AND sensor_size_decimal <= 1)),
+  CONSTRAINT chk_pixel_size CHECK (pixel_size > 0 AND pixel_size <= 9.99),
+  CONSTRAINT chk_aperture CHECK (aperture > 0 AND aperture <= 9.9),
+  CONSTRAINT chk_focal_length CHECK (focal_length > 0 AND focal_length <= 1000),
+  CONSTRAINT chk_fov CHECK (fov > 0 AND fov <= 200),
+  CONSTRAINT chk_digital_zoom CHECK (digital_zoom_capacity IS NULL OR (digital_zoom_capacity > 0 AND digital_zoom_capacity <= 999.9)),
+  CONSTRAINT chk_optical_zoom CHECK (optical_zoom_capacity IS NULL OR (optical_zoom_capacity > 0 AND optical_zoom_capacity <= 99.9))
+
+=== mobile_specs.phone_display_features ===
+  display_id INTEGER NOT NULL,
+  feature_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (display_id, feature_id),
+  CONSTRAINT fk_display_feature_display
+  FOREIGN KEY (display_id)
+  REFERENCES mobile_specs.phone_displays(display_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  CONSTRAINT fk_display_feature_feature
+  FOREIGN KEY (feature_id)
+  REFERENCES mobile_specs.lookup_display_features(feature_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+
+=== mobile_specs.phone_charger_technologies ===
+  model_id INTEGER NOT NULL,
+  technology_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  -- Composite Primary Key
+  PRIMARY KEY (model_id, technology_id),
+  -- Foreign Keys
+  CONSTRAINT fk_phone_charger_tech_phone
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  CONSTRAINT fk_phone_charger_tech_technology
+  FOREIGN KEY (technology_id)
+  REFERENCES mobile_specs.lookup_charger_technologies(technology_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+
+=== mobile_specs.phone_audio_codecs ===
+  model_id INTEGER NOT NULL,
+  codec_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  -- Composite Primary Key
+  PRIMARY KEY (model_id, codec_id),
+  -- Foreign Keys
+  CONSTRAINT fk_phone_codec_phone
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  CONSTRAINT fk_phone_codec_codec
+  FOREIGN KEY (codec_id)
+  REFERENCES mobile_specs.lookup_audio_codecs(codec_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+
+=== mobile_specs.phone_sensors ===
+  model_id INTEGER NOT NULL,
+  sensor_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  -- Composite Primary Key
+  PRIMARY KEY (model_id, sensor_id),
+  -- Foreign Keys
+  CONSTRAINT fk_phone_sensor_phone
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  CONSTRAINT fk_phone_sensor_sensor
+  FOREIGN KEY (sensor_id)
+  REFERENCES mobile_specs.lookup_sensors(sensor_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+
+=== mobile_specs.phone_wifi_technologies ===
+  model_id INTEGER NOT NULL,
+  wifi_tech_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, wifi_tech_id),
+  CONSTRAINT fk_phone_wifi_tech_phone
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  CONSTRAINT fk_phone_wifi_tech_technology
+  FOREIGN KEY (wifi_tech_id)
+  REFERENCES mobile_specs.lookup_wifi_technologies(wifi_tech_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+
+=== mobile_specs.phone_location_services ===
+  model_id INTEGER NOT NULL,
+  location_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, location_id),
+  CONSTRAINT fk_phone_location_phone
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  CONSTRAINT fk_phone_location_service
+  FOREIGN KEY (location_id)
+  REFERENCES mobile_specs.lookup_location_services(location_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+
+=== mobile_specs.phone_usb_features ===
+  model_id INTEGER NOT NULL,
+  feature_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, feature_id),
+  CONSTRAINT fk_phone_usb_feat_phone
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  CONSTRAINT fk_phone_usb_feat_feature
+  FOREIGN KEY (feature_id)
+  REFERENCES mobile_specs.lookup_usb_features(feature_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+
+=== mobile_specs.phone_network_bands ===
+  model_id INTEGER NOT NULL,
+  band_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, band_id),
+  CONSTRAINT fk_phone_band_phone
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  CONSTRAINT fk_phone_band_band
+  FOREIGN KEY (band_id)
+  REFERENCES mobile_specs.lookup_network_bands(band_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+
+=== mobile_specs.phone_cellular_features ===
+  model_id INTEGER NOT NULL,
+  feature_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, feature_id),
+  CONSTRAINT fk_pcf_phone
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE,
+  CONSTRAINT fk_pcf_feature
+  FOREIGN KEY (feature_id)
+  REFERENCES mobile_specs.lookup_cellular_features(feature_id)
+  ON DELETE RESTRICT
+
+=== mobile_specs.phone_biometrics ===
+  model_id INTEGER NOT NULL,
+  biometric_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, biometric_id),
+  CONSTRAINT fk_phone_biometric_phone
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  CONSTRAINT fk_phone_biometric_type
+  FOREIGN KEY (biometric_id)
+  REFERENCES mobile_specs.lookup_biometric_types(biometric_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+
+=== mobile_specs.phone_unlock_methods ===
+  model_id INTEGER NOT NULL,
+  unlock_method_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, unlock_method_id),
+  CONSTRAINT fk_phone_unlock_phone
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  CONSTRAINT fk_phone_unlock_method
+  FOREIGN KEY (unlock_method_id)
+  REFERENCES mobile_specs.lookup_unlock_methods(unlock_method_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+
+=== mobile_specs.phone_security_features ===
+  model_id INTEGER NOT NULL,
+  security_feature_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, security_feature_id),
+  CONSTRAINT fk_phone_security_phone
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  CONSTRAINT fk_phone_security_feature
+  FOREIGN KEY (security_feature_id)
+  REFERENCES mobile_specs.lookup_security_features(security_feature_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+
+=== mobile_specs.phone_ip_ratings ===
+  model_id INTEGER NOT NULL,
+  ip_rating_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, ip_rating_id),
+  CONSTRAINT fk_phone_ip_phone
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  CONSTRAINT fk_phone_ip_rating
+  FOREIGN KEY (ip_rating_id)
+  REFERENCES mobile_specs.lookup_ip_ratings(ip_rating_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+
+=== mobile_specs.phone_video_certifications ===
+  model_id INTEGER NOT NULL,
+  video_cert_id INTEGER NOT NULL,
+  PRIMARY KEY (model_id, video_cert_id),
+  CONSTRAINT fk_phone_video_cert_phone
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  CONSTRAINT fk_phone_video_cert_cert
+  FOREIGN KEY (video_cert_id)
+  REFERENCES mobile_specs.lookup_video_certifications(video_cert_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+
+=== mobile_specs.phone_audio_certifications ===
+  model_id INTEGER NOT NULL,
+  audio_cert_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, audio_cert_id),
+  CONSTRAINT fk_phone_audio_cert_phone
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  CONSTRAINT fk_phone_audio_cert_cert
+  FOREIGN KEY (audio_cert_id)
+  REFERENCES mobile_specs.lookup_audio_certifications(audio_cert_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+
+=== mobile_specs.phone_ai_features ===
+  model_id INTEGER NOT NULL,
+  ai_feature_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, ai_feature_id),
+  CONSTRAINT fk_phone_ai_feat_phone
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  CONSTRAINT fk_phone_ai_feat_feature
+  FOREIGN KEY (ai_feature_id)
+  REFERENCES mobile_specs.lookup_ai_features(ai_feature_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+
+=== mobile_specs.phone_extra_features ===
+  model_id INTEGER NOT NULL,
+  extra_feature_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, extra_feature_id),
+  CONSTRAINT fk_phone_extra_feat_phone
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  CONSTRAINT fk_phone_extra_feat_feature
+  FOREIGN KEY (extra_feature_id)
+  REFERENCES mobile_specs.lookup_extra_features(extra_feature_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+
+=== mobile_specs.phone_box_contents ===
+  model_id INTEGER NOT NULL,
+  box_item_id INTEGER NOT NULL,
+  item_specification VARCHAR(150),  -- Details: "120W", "Type C-C", "Transparent", etc.
+  quantity SMALLINT DEFAULT 1,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, box_item_id),
+  CONSTRAINT fk_box_contents_phone
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  CONSTRAINT fk_box_contents_item
+  FOREIGN KEY (box_item_id)
+  REFERENCES mobile_specs.lookup_box_items(box_item_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  CONSTRAINT chk_quantity CHECK (quantity > 0 AND quantity <= 10)
+
+=== mobile_specs.lens_stabilization ===
+  lens_id INTEGER NOT NULL,
+  stabilization_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (lens_id, stabilization_id),
+  CONSTRAINT fk_lens_stab_lens
+  FOREIGN KEY (lens_id)
+  REFERENCES mobile_specs.camera_lens_specs(lens_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  CONSTRAINT fk_lens_stab_stabilization
+  FOREIGN KEY (stabilization_id)
+  REFERENCES mobile_specs.lookup_stabilization_types(stabilization_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+
+=== mobile_specs.phone_camera_features ===
+  model_id INTEGER NOT NULL,
+  feature_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, feature_id),
+  CONSTRAINT fk_phone_camera_feat_phone
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  CONSTRAINT fk_phone_camera_feat_feature
+  FOREIGN KEY (feature_id)
+  REFERENCES mobile_specs.lookup_camera_features(feature_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+

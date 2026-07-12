@@ -1,0 +1,44 @@
+{
+  "url": "{{URL}}",
+  "formats": [
+    "markdown"
+  ],
+  "waitFor": 1000,
+  "actions": [
+    {
+      "type": "wait",
+      "milliseconds": 5000
+    },
+    {
+      "type": "screenshot",
+      "fullPage": true
+    },
+    {
+      "type": "wait",
+      "milliseconds": 1500
+    },
+    {
+      "type": "click",
+      "selector": "#technicalSpecs"
+    },
+    {
+      "type": "wait",
+      "milliseconds": 2000
+    },
+    {
+      "type": "screenshot",
+      "fullPage": true
+    },
+    {
+      "type": "executeJavascript",
+      "script": "var c = document.querySelector('#specifications-pdp'); if (c) { document.body.innerHTML = c.outerHTML; }"
+    },
+    {
+      "type": "screenshot",
+      "fullPage": true
+    }
+  ],
+  "onlyMainContent": false,
+  "blockAds": true,
+  "timeout": 60000
+}

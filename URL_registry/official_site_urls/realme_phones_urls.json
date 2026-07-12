@@ -1,0 +1,610 @@
+[
+    {
+        "model_name": "GT Master 5G",
+        "url": "https://www.realme.com/in/realme-gt-master-edition/specs"
+    },
+    {
+        "model_name": "GT 2 5G",
+        "url": "https://www.realme.com/in/realme-gt-2/specs"
+    },
+    {
+        "model_name": "GT 2 Pro 5G",
+        "url": "https://www.realme.com/in/realme-gt-2-pro/specs"
+    },
+    {
+        "model_name": "GT Neo 2 5G",
+        "url": "https://www.realme.com/in/realme-gt-neo-2/specs"
+    },
+    {
+        "model_name": "GT Neo 3 5G",
+        "url": "https://www.realme.com/in/realme-gt-neo-3/specs"
+    },
+    {
+        "model_name": "GT Neo 3 5G 150W",
+        "url": "https://www.realme.com/in/realme-gt-neo-3-150w/specs"
+    },
+    {
+        "model_name": "GT Neo 3T 5G",
+        "url": "https://www.realme.com/in/realme-gt-neo-3t/specs"
+    },
+    {
+        "model_name": "GT 6 5G",
+        "url": "https://www.realme.com/in/realme-gt-6/specs"
+    },
+    {
+        "model_name": "GT 6T 5G",
+        "url": "https://www.realme.com/in/realme-gt-6t/specs"
+    },
+    {
+        "model_name": "GT 7 5G",
+        "url": "https://www.realme.com/in/realme-gt-7-5g/specs"
+    },
+    {
+        "model_name": "GT 7 Pro 5G",
+        "url": "https://www.realme.com/in/realme-gt-7-pro/specs"
+    },
+    {
+        "model_name": "GT 7T 5G",
+        "url": "https://www.realme.com/in/realme-gt-7t-5g/specs"
+    },
+    {
+        "model_name": "GT 8 Pro 5G",
+        "url": "https://www.realme.com/in/realme-gt-8-pro/specs"
+    },
+    {
+        "model_name": "1 4G",
+        "url": "https://www.realme.com/in/realme1/specs"
+    },
+    {
+        "model_name": "2 4G",
+        "url": "https://www.realme.com/in/realme2/specs"
+    },
+    {
+        "model_name": "3 4G",
+        "url": "https://www.realme.com/in/realme3/specs"
+    },
+    {
+        "model_name": "3i 4G",
+        "url": "https://www.realme.com/in/realme-3i/specs"
+    },
+    {
+        "model_name": "3 Pro 4G",
+        "url": "https://www.realme.com/in/realme-3-pro/specs"
+    },
+    {
+        "model_name": "5 4G",
+        "url": "https://www.realme.com/in/realme-5/specs"
+    },
+    {
+        "model_name": "5 Pro 4G",
+        "url": "https://www.realme.com/in/realme-5-pro/specs"
+    },
+    {
+        "model_name": "5i 4G",
+        "url": "https://www.realme.com/in/realme-5i/specs"
+    },
+    {
+        "model_name": "5s 4G",
+        "url": "https://www.realme.com/in/realme-5s/specs"
+    },
+    {
+        "model_name": "6 4G",
+        "url": "https://www.realme.com/in/realme-6/specs"
+    },
+    {
+        "model_name": "6i 4G",
+        "url": "https://www.realme.com/in/realme-6i/specs"
+    },
+    {
+        "model_name": "6 Pro 4G",
+        "url": "https://www.realme.com/in/realme-6-pro/specs"
+    },
+    {
+        "model_name": "7 4G",
+        "url": "https://www.realme.com/in/realme-7/specs"
+    },
+    {
+        "model_name": "7i 4G",
+        "url": "https://www.realme.com/in/realme-7i/specs"
+    },
+    {
+        "model_name": "8 4G",
+        "url": "https://www.realme.com/in/realme-8/specs"
+    },
+    {
+        "model_name": "8 5G",
+        "url": "https://www.realme.com/in/realme-8-5g/specs"
+    },
+    {
+        "model_name": "8i 4G",
+        "url": "https://www.realme.com/in/realme-8i/specs"
+    },
+    {
+        "model_name": "8 Pro 4G",
+        "url": "https://www.realme.com/in/realme-8-pro/specs"
+    },
+    {
+        "model_name": "8s 5G",
+        "url": "https://www.realme.com/in/realme-8s-5g/specs"
+    },
+    {
+        "model_name": "9 4G",
+        "url": "https://www.realme.com/in/realme-9/specs"
+    },
+    {
+        "model_name": "9 5G",
+        "url": "https://www.realme.com/in/realme-9-5g/specs"
+    },
+    {
+        "model_name": "9 5G Speed",
+        "url": "https://www.realme.com/in/realme-9-speed-edition/specs"
+    },
+    {
+        "model_name": "9i 4G",
+        "url": "https://www.realme.com/in/realme-9i/specs"
+    },
+    {
+        "model_name": "9i 5G",
+        "url": "https://www.realme.com/in/realme-9i-5g/specs"
+    },
+    {
+        "model_name": "9 Pro 5G",
+        "url": "https://www.realme.com/in/realme-9-pro/specs"
+    },
+    {
+        "model_name": "9 Pro+ 5G",
+        "url": "https://www.realme.com/in/realme-9-pro-plus/specs"
+    },
+    {
+        "model_name": "10 4G",
+        "url": "https://www.realme.com/in/realme-10/specs"
+    },
+    {
+        "model_name": "10 Pro 5G",
+        "url": "https://www.realme.com/in/realme-10-pro/specs"
+    },
+    {
+        "model_name": "10 Pro+ 5G",
+        "url": "https://www.realme.com/in/realme-10-pro-plus/specs"
+    },
+    {
+        "model_name": "11 5G",
+        "url": "https://www.realme.com/in/realme-11-5g/specs"
+    },
+    {
+        "model_name": "11x 5G",
+        "url": "https://www.realme.com/in/realme-11x-5g/specs"
+    },
+    {
+        "model_name": "11 Pro 5G",
+        "url": "https://www.realme.com/in/realme-11-pro/specs"
+    },
+    {
+        "model_name": "11 Pro+ 5G",
+        "url": "https://www.realme.com/in/realme-11-pro-plus/specs"
+    },
+    {
+        "model_name": "12 5G",
+        "url": "https://www.realme.com/in/realme-12-5g/specs"
+    },
+    {
+        "model_name": "12+ 5G",
+        "url": "https://www.realme.com/in/realme-12-plus/specs"
+    },
+    {
+        "model_name": "12x 5G",
+        "url": "https://www.realme.com/in/realme-12x-5g/specs"
+    },
+    {
+        "model_name": "12 Pro 5G",
+        "url": "https://www.realme.com/in/realme-12-pro/specs"
+    },
+    {
+        "model_name": "12 Pro+ 5G",
+        "url": "https://www.realme.com/in/realme-12-pro-plus/specs"
+    },
+    {
+        "model_name": "13 5G",
+        "url": "https://www.realme.com/in/realme-13-5g/specs"
+    },
+    {
+        "model_name": "13+ 5G",
+        "url": "https://www.realme.com/in/realme-13-plus-5g/specs"
+    },
+    {
+        "model_name": "13 Pro 5G",
+        "url": "https://www.realme.com/in/realme-13-pro-5g/specs"
+    },
+    {
+        "model_name": "13 Pro+ 5G",
+        "url": "https://www.realme.com/in/realme-13-pro-plus-5g/specs"
+    },
+    {
+        "model_name": "14x 5G",
+        "url": "https://www.realme.com/in/realme-14x-5g/specs"
+    },
+    {
+        "model_name": "14T 5G",
+        "url": "https://www.realme.com/in/realme-14t-5g/specs"
+    },
+    {
+        "model_name": "14 Pro Lite 5G",
+        "url": "https://www.realme.com/in/realme-14-pro-lite/specs"
+    },
+    {
+        "model_name": "14 Pro 5G",
+        "url": "https://www.realme.com/in/realme-14-pro-5g/specs"
+    },
+    {
+        "model_name": "14 Pro+ 5G",
+        "url": "https://www.realme.com/in/realme-14-pro-plus-5g/specs"
+    },
+    {
+        "model_name": "15 5G",
+        "url": "https://www.realme.com/in/realme-15-5g/specs"
+    },
+    {
+        "model_name": "15T 5G",
+        "url": "https://www.realme.com/in/realme-15t-5g/specs"
+    },
+    {
+        "model_name": "15x 5G",
+        "url": "https://www.realme.com/in/realme-15x-5g/specs"
+    },
+    {
+        "model_name": "15 Pro 5G",
+        "url": "https://www.realme.com/in/realme-15-pro-5g/specs"
+    },
+    {
+        "model_name": "16 Pro 5G",
+        "url": "https://www.realme.com/in/realme-16-pro-5g/specs"
+    },
+    {
+        "model_name": "16 Pro+ 5G",
+        "url": "https://www.realme.com/in/realme-16-pro-plus-5g/specs"
+    },
+    {
+        "model_name": "P1 5G",
+        "url": "https://www.realme.com/in/realme-p1-5g/specs"
+    },
+    {
+        "model_name": "P1 Speed 5G",
+        "url": "https://www.realme.com/in/realme-p1-speed-5g/specs"
+    },
+    {
+        "model_name": "P1 Pro 5G",
+        "url": "https://www.realme.com/in/realme-p1-pro-5g/specs"
+    },
+    {
+        "model_name": "P2 Pro 5G",
+        "url": "https://www.realme.com/in/realme-p2-pro-5g/specs"
+    },
+    {
+        "model_name": "P3 5G",
+        "url": "https://www.realme.com/in/realme-p3-5g/specs"
+    },
+    {
+        "model_name": "P3x 5G",
+        "url": "https://www.realme.com/in/realme-p3x/specs"
+    },
+    {
+        "model_name": "P3 Lite 5G",
+        "url": "https://www.realme.com/in/realme-p3-lite-5g/specs"
+    },
+    {
+        "model_name": "P3 Pro 5G",
+        "url": "https://www.realme.com/in/realme-p3-pro/specs"
+    },
+    {
+        "model_name": "P3 Ultra 5G",
+        "url": "https://www.realme.com/in/realme-p3-ultra/specs"
+    },
+    {
+        "model_name": "P4 5G",
+        "url": "https://www.realme.com/in/realme-p4-5g/specs"
+    },
+    {
+        "model_name": "P4 Lite 5G",
+        "url": "https://www.realme.com/in/realme-p4-lite/specs"
+    },
+    {
+        "model_name": "P4 Power 5G",
+        "url": "https://www.realme.com/in/realme-p4-power-5g/specs"
+    },
+    {
+        "model_name": "P4 Pro 5G",
+        "url": "https://www.realme.com/in/realme-p4-pro-5g/specs"
+    },
+    {
+        "model_name": "P4x 5G",
+        "url": "https://www.realme.com/in/realme-p4x-5g/specs"
+    },
+    {
+        "model_name": "Narzo 10 4G",
+        "url": "https://www.realme.com/in/realme-narzo-10/specs"
+    },
+    {
+        "model_name": "Narzo 10A 4G",
+        "url": "https://www.realme.com/in/realme-narzo-10a/specs"
+    },
+    {
+        "model_name": "Narzo 20 4G",
+        "url": "https://www.realme.com/in/realme-narzo-20/specs"
+    },
+    {
+        "model_name": "Narzo 20A 4G",
+        "url": "https://www.realme.com/in/realme-narzo-20a/specs"
+    },
+    {
+        "model_name": "Narzo 20 Pro 4G",
+        "url": "https://www.realme.com/in/realme-narzo-20-pro/specs"
+    },
+    {
+        "model_name": "Narzo 30 4G",
+        "url": "https://www.realme.com/in/realme-narzo-30/specs"
+    },
+    {
+        "model_name": "Narzo 30 5G",
+        "url": "https://www.realme.com/in/realme-narzo-30-5g/specs"
+    },
+    {
+        "model_name": "Narzo 30A 4G",
+        "url": "https://www.realme.com/in/realme-narzo-30a/specs"
+    },
+    {
+        "model_name": "Narzo 30 Pro 5G",
+        "url": "https://www.realme.com/in/realme-narzo-30-pro/specs"
+    },
+    {
+        "model_name": "Narzo 50 4G",
+        "url": "https://www.realme.com/in/realme-narzo-50/specs"
+    },
+    {
+        "model_name": "Narzo 50 5G",
+        "url": "https://www.realme.com/in/realme-narzo-50-5g/specs"
+    },
+    {
+        "model_name": "Narzo 50A 4G",
+        "url": "https://www.realme.com/in/realme-narzo-50a/specs"
+    },
+    {
+        "model_name": "Narzo 50i 4G",
+        "url": "https://www.realme.com/in/realme-narzo-50i/specs"
+    },
+    {
+        "model_name": "Narzo 50 Pro 5G",
+        "url": "https://www.realme.com/in/realme-narzo-50-pro-5g/specs"
+    },
+    {
+        "model_name": "Narzo 50A Prime 4G",
+        "url": "https://www.realme.com/in/realme-narzo-50a-prime/specs"
+    },
+    {
+        "model_name": "Narzo 50i Prime 4G",
+        "url": "https://www.realme.com/in/realme-narzo-50i-prime/specs"
+    },
+    {
+        "model_name": "Narzo N53 4G",
+        "url": "https://www.realme.com/in/realme-narzo-n53/specs"
+    },
+    {
+        "model_name": "Narzo N55 4G",
+        "url": "https://www.realme.com/in/realme-narzo-n55/specs"
+    },
+    {
+        "model_name": "Narzo N61 4G",
+        "url": "https://www.realme.com/in/realme-narzo-n61/specs"
+    },
+    {
+        "model_name": "Narzo N63 4G",
+        "url": "https://www.realme.com/in/realme-narzo-n63/specs"
+    },
+    {
+        "model_name": "Narzo N65 5G",
+        "url": "https://www.realme.com/in/realme-narzo-n65-5g/specs"
+    },
+    {
+        "model_name": "Narzo 60 5G",
+        "url": "https://www.realme.com/in/realme-narzo-60/specs"
+    },
+    {
+        "model_name": "Narzo 60x 5G",
+        "url": "https://www.realme.com/in/realme-narzo-60x/specs"
+    },
+    {
+        "model_name": "Narzo 60 Pro 5G",
+        "url": "https://www.realme.com/in/realme-narzo-60-pro/specs"
+    },
+    {
+        "model_name": "Narzo 70 5G",
+        "url": "https://www.realme.com/in/realme-narzo-70-5g/specs"
+    },
+    {
+        "model_name": "Narzo 70x 5G",
+        "url": "https://www.realme.com/in/realme-narzo-70x/specs"
+    },
+    {
+        "model_name": "Narzo 70 Pro 5G",
+        "url": "https://www.realme.com/in/realme-narzo-70-pro/specs"
+    },
+    {
+        "model_name": "Narzo 70 Turbo 5G",
+        "url": "https://www.realme.com/in/realme-narzo-70-turbo-5g/specs"
+    },
+    {
+        "model_name": "Narzo 80x 5G",
+        "url": "https://www.realme.com/in/realme-narzo-80x-5g/specs"
+    },
+    {
+        "model_name": "Narzo 80 Lite 4G",
+        "url": "https://www.realme.com/in/realme-narzo-80-lite/specs"
+    },
+    {
+        "model_name": "Narzo 80 Lite 5G",
+        "url": "https://www.realme.com/in/realme-narzo-80-lite-5g/specs"
+    },
+    {
+        "model_name": "Narzo 80 Pro 5G",
+        "url": "https://www.realme.com/in/realme-narzo-80-pro-5g/specs"
+    },
+    {
+        "model_name": "Narzo 90 5G",
+        "url": "https://www.realme.com/in/realme-narzo-90-5g/specs"
+    },
+    {
+        "model_name": "Narzo 90x 5G",
+        "url": "https://www.realme.com/in/realme-narzo-90x/specs"
+    },
+    {
+        "model_name": "C1 4G",
+        "url": "https://www.realme.com/in/realme-c1/specs"
+    },
+    {
+        "model_name": "C2 4G",
+        "url": "https://www.realme.com/in/realme-c2/specs"
+    },
+    {
+        "model_name": "C3 4G",
+        "url": "https://www.realme.com/in/realme-c3/specs"
+    },
+    {
+        "model_name": "C11 4G",
+        "url": "https://www.realme.com/in/realme-c11/specs"
+    },
+    {
+        "model_name": "C12 4G",
+        "url": "https://www.realme.com/in/realme-c12/specs"
+    },
+    {
+        "model_name": "C21 4G",
+        "url": "https://www.realme.com/in/realme-c21/specs"
+    },
+    {
+        "model_name": "C21Y 4G",
+        "url": "https://www.realme.com/in/realme-c21-y/specs"
+    },
+    {
+        "model_name": "C25 4G",
+        "url": "https://www.realme.com/in/realme-c25/specs"
+    },
+    {
+        "model_name": "C25Y 4G",
+        "url": "https://www.realme.com/in/realme-c25-y/specs"
+    },
+    {
+        "model_name": "C25s 4G",
+        "url": "https://www.realme.com/in/realme-c25-s/specs"
+    },
+    {
+        "model_name": "C30 4G",
+        "url": "https://www.realme.com/in/realme-c30/specs"
+    },
+    {
+        "model_name": "C30s 4G",
+        "url": "https://www.realme.com/in/realme-c30-s/specs"
+    },
+    {
+        "model_name": "C31 4G",
+        "url": "https://www.realme.com/in/realme-c31/specs"
+    },
+    {
+        "model_name": "C33 4G",
+        "url": "https://www.realme.com/in/realme-c33/specs"
+    },
+    {
+        "model_name": "C33 2023 4G",
+        "url": "https://www.realme.com/in/realme-c33-2023/specs"
+    },
+    {
+        "model_name": "C35 4G",
+        "url": "https://www.realme.com/in/realme-c35/specs"
+    },
+    {
+        "model_name": "C51 4G",
+        "url": "https://www.realme.com/in/realme-c51/specs"
+    },
+    {
+        "model_name": "C53 4G",
+        "url": "https://www.realme.com/in/realme-c53/specs"
+    },
+    {
+        "model_name": "C55 4G",
+        "url": "https://www.realme.com/in/realme-c55/specs"
+    },
+    {
+        "model_name": "C61 4G",
+        "url": "https://www.realme.com/in/realme-c61-in/specs"
+    },
+    {
+        "model_name": "C63 4G",
+        "url": "https://www.realme.com/in/realme-c63/specs"
+    },
+    {
+        "model_name": "C63 5G",
+        "url": "https://www.realme.com/in/realme-c63-5g/specs"
+    },
+    {
+        "model_name": "C65 5G",
+        "url": "https://www.realme.com/in/realme-c65-5g/specs"
+    },
+    {
+        "model_name": "C67 5G",
+        "url": "https://www.realme.com/in/realme-c67-5g/specs"
+    },
+    {
+        "model_name": "C71 4G",
+        "url": "https://www.realme.com/in/realme-c71/specs"
+    },
+    {
+        "model_name": "C73 5G",
+        "url": "https://www.realme.com/in/realme-c73-5g/specs"
+    },
+    {
+        "model_name": "C75 5G",
+        "url": "https://www.realme.com/in/realme-c75-5g/specs"
+    },
+    {
+        "model_name": "C85 5G",
+        "url": "https://www.realme.com/in/realme-c85-5g/specs"
+    },
+    {
+        "model_name": "X 4G",
+        "url": "https://www.realme.com/in/realme-x/specs"
+    },
+    {
+        "model_name": "XT 4G",
+        "url": "https://www.realme.com/in/realme-xt/specs"
+    },
+    {
+        "model_name": "X2 4G",
+        "url": "https://www.realme.com/in/realme-x2/specs"
+    },
+    {
+        "model_name": "X2 Pro 4G",
+        "url": "https://www.realme.com/in/realme-x2-pro/specs"
+    },
+    {
+        "model_name": "X3 4G",
+        "url": "https://www.realme.com/in/realme-x3-superzoom/specs"
+    },
+    {
+        "model_name": "X3 SuperZoom 4G",
+        "url": "https://www.realme.com/in/realme-x3-superzoom/specs"
+    },
+    {
+        "model_name": "X50 Pro 5G",
+        "url": "https://www.realme.com/in/realme-x50-pro/specs"
+    },
+    {
+        "model_name": "X7 5G",
+        "url": "https://www.realme.com/in/realme-x7/specs"
+    },
+    {
+        "model_name": "X7 Pro 5G",
+        "url": "https://www.realme.com/in/realme-x7-pro/specs"
+    },
+    {
+        "model_name": "X7 Max 5G",
+        "url": "https://www.realme.com/in/realme-x7-max/specs"
+    }
+]

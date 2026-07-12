@@ -1,0 +1,52 @@
+{
+  "url": "{{URL}}",
+  "actions": [
+    {
+      "type": "wait",
+      "milliseconds": 4000
+    },
+    {
+      "type": "wait",
+      "selector": ".specification__inner"
+    },
+    {
+      "type": "executeJavascript",
+      "script": "document.querySelector('#wm-ipp-base')?.remove();"
+    },
+    {
+      "type": "wait",
+      "milliseconds": 2000
+    },
+    {
+      "type": "executeJavascript",
+      "script": "document.querySelectorAll('.floating-navigation__wrap').forEach(e => e.remove());"
+    },
+    {
+      "type": "wait",
+      "milliseconds": 1500
+    },
+    {
+      "type": "screenshot",
+      "fullPage": true
+    },
+    {
+      "type": "executeJavascript",
+      "script": "var c = document.querySelector('.specification__inner'); if (c) { document.body.innerHTML = c.outerHTML; document.body.style.margin = '0'; }"
+    },
+    {
+      "type": "wait",
+      "milliseconds": 1000
+    },
+    {
+      "type": "screenshot",
+      "fullPage": true
+    }
+  ],
+  "formats": [
+    "markdown"
+  ],
+  "timeout": 60000,
+  "waitFor": 1000,
+  "blockAds": true,
+  "onlyMainContent": false
+}

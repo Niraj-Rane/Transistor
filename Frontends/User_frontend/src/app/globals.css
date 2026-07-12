@@ -1,0 +1,698 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   DESIGN TOKENS  — DARK (app pages: browse, compare, find, phone)
+   ============================================================ */
+
+:root {
+  /* Backgrounds */
+  --color-bg-base:       #080A0F;
+  --color-bg-surface:    #0D1117;
+  --color-bg-elevated:   #161B22;
+
+  /* Borders */
+  --color-border:        #1C2333;
+  --color-border-subtle: #0F1319;
+
+  /* Brand blue */
+  --color-blue-primary:  #0066FF;
+  --color-blue-hover:    #3385FF;
+
+  /* Typography */
+  --color-text-primary:  #FFFFFF;
+  --color-text-body:     #CDD9E5;
+  --color-text-muted:    #8B949E;
+  --color-text-disabled: #484F58;
+
+  /* Accent / status */
+  --color-done:      #2EA043;
+  --color-error:     #F85149;
+
+  /* Glow system */
+  --glow-sm:   0 0 8px  rgba(0, 102, 255, 0.25);
+  --glow-md:   0 0 20px rgba(0, 102, 255, 0.30), 0 0 60px rgba(0, 102, 255, 0.10);
+  --glow-lg:   0 0 40px rgba(0, 102, 255, 0.35), 0 0 80px rgba(0, 102, 255, 0.15);
+
+  --background: #080A0F;
+  --foreground: #CDD9E5;
+  --border:     #1C2333;
+  --radius:     0.5rem;
+}
+
+/* ============================================================
+   DESIGN TOKENS — LIGHT  (landing page .lp-scene only)
+   ============================================================ */
+
+.lp-scene {
+  /* 60% — soft off-white, faintly blue-tinted, never pure #FFF (easy on eyes) */
+  --color-bg-base:       #F2F5FA;
+  --color-bg-surface:    #FAFBFE;
+  --color-bg-elevated:   #E9EEF6;
+
+  /* Borders — cool light */
+  --color-border:        #DCE3EF;
+  --color-border-subtle: #E8EDF5;
+
+  /* 30% — premium royal blue (trust); deep sapphire carries surface */
+  --color-blue-primary:  #1B4DD1;
+  --color-blue-hover:    #163FAE;
+
+  /* Typography — deep navy ink + slate body (ties neutrals to the blue) */
+  --color-text-primary:  #16223C;
+  --color-text-body:     #3A465C;
+  --color-text-muted:    #5E6A82;
+  --color-text-disabled: #97A1B5;
+
+  /* Accent / status */
+  --color-done:      #1E8E4A;
+  --color-error:     #C2351F;
+
+  /* Shadows — soft, cool, premium */
+  --shadow-card:   0 1px 2px rgba(20,30,55,0.05), 0 8px 24px rgba(20,30,55,0.07);
+  --shadow-card-hover: 0 6px 14px rgba(20,30,55,0.09), 0 20px 44px rgba(20,30,55,0.10);
+  --shadow-float:  0 10px 36px rgba(20,30,55,0.13), 0 2px 8px rgba(20,30,55,0.06);
+
+  --background: #F2F5FA;
+  --foreground: #16223C;
+  --border:     #DCE3EF;
+
+  /* Brand palette — white · blue · gold. 60 / 30 / 10. */
+  --lp-ink:          #16223C;   /* navy ink */
+  --lp-accent:       #1B4DD1;   /* royal blue — CTAs, links, key accents */
+  --lp-accent-2:     #5C82F4;
+  --lp-blue-deep:    #13316E;   /* deep sapphire — band surfaces */
+  --lp-blue-soft:    #E5ECFA;   /* light blue wash for tinted sections */
+  --lp-glow:         #3BB3FF;   /* the mascot's actual edge-glow azure */
+  --lp-accent-soft:  rgba(27, 77, 209, 0.08);
+  --lp-gold:         #C2A14A;   /* refined champagne gold — the 10% accent */
+  --lp-gold-2:       #D8BE6E;   /* lighter gold for use on deep blue */
+  --lp-gold-deep:    #74590F;   /* readable gold-ink for SMALL text on white (AA) */
+  --lp-gold-text:    #A87F1A;   /* brighter gold for LARGE text — near the button tone, still legible */
+  --lp-gold-soft:    rgba(194, 161, 74, 0.16);
+  /* legacy alias — older refs to --lp-warm now resolve to gold */
+  --lp-warm:         #C2A14A;
+  --lp-warm-soft:    rgba(194, 161, 74, 0.16);
+  --lp-paper:        #F2F5FA;
+  --lp-paper-2:      #FAFBFE;
+  --lp-line:         rgba(22, 34, 60, 0.12);
+  --lp-line-soft:    rgba(22, 34, 60, 0.07);
+  --lp-line-strong:  rgba(22, 34, 60, 0.20);
+  --lp-grid:         rgba(22, 34, 60, 0.05);
+
+  /* Type voice (scoped here so the dark app pages keep Geist) */
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Warm display serif for landing headings */
+.lp-serif { font-family: var(--font-display), Georgia, serif; font-weight: 500; }
+.lp-serif-bold { font-family: var(--font-display), Georgia, serif; font-weight: 600; }
+
+/* Mascot stage — gentle float + an azure glow halo behind the cube ---------- */
+.lp-mascot-stage { position: relative; }
+.lp-mascot-float { animation: lpFloat 6s ease-in-out infinite; will-change: transform; }
+@keyframes lpFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+.lp-glow-orb {
+  position: absolute; inset: -8% -8% 0% -8%; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 54% 44%, rgba(59,179,255,0.50) 0%, rgba(45,120,255,0.20) 40%, transparent 72%),
+    radial-gradient(circle at 26% 80%, rgba(194,161,74,0.34) 0%, transparent 58%);
+  filter: blur(34px);
+  animation: lpGlowPulse 6s ease-in-out infinite;
+}
+@keyframes lpGlowPulse {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50%      { opacity: 1;    transform: scale(1.06); }
+}
+/* contact shadow under the floating mascot */
+.lp-mascot-shadow {
+  position: absolute; left: 50%; bottom: 2%; width: 46%; height: 26px;
+  transform: translateX(-50%); z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(20,30,55,0.22) 0%, transparent 70%);
+  filter: blur(7px);
+  animation: lpShadowPulse 6s ease-in-out infinite;
+}
+@keyframes lpShadowPulse {
+  0%, 100% { opacity: 0.5; transform: translateX(-50%) scale(1); }
+  50%      { opacity: 0.32; transform: translateX(-50%) scale(0.9); }
+}
+
+model-viewer { width: 100%; height: 100%; --poster-color: transparent; background: transparent; }
+
+/* Gold accent chip (the 10%) — refined, readable gold-ink on a soft gold wash,
+   ringed with a hairline gold for a premium, minted feel */
+.lp-warm-chip {
+  font-family: var(--font-sans); font-size: 12.5px; font-weight: 600;
+  padding: 0.3rem 0.75rem; border-radius: 999px;
+  background: var(--lp-gold-soft); color: var(--lp-gold-deep);
+  box-shadow: inset 0 0 0 1px rgba(194,161,74,0.34);
+  display: inline-flex; align-items: center; gap: 0.45em; white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-mascot-float, .lp-glow-orb, .lp-mascot-shadow { animation: none !important; }
+}
+
+/* Brand carousel — infinite marquee, pauses on hover ---------------------- */
+.lp-marquee-mask { position: relative; overflow: hidden; }
+.lp-marquee-track { display: flex; width: max-content; animation: lpMarquee 40s linear infinite reverse; }
+.lp-marquee-mask:hover .lp-marquee-track { animation-play-state: paused; }
+@keyframes lpMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.lp-brand {
+  display: inline-flex; align-items: center;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: clamp(19px, 2.2vw, 27px);
+  font-weight: 600; letter-spacing: -0.02em;
+  color: var(--color-text-disabled);
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+.lp-brand:hover { color: var(--lp-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-marquee-track { animation: none; transform: none; }
+  .lp-marquee-mask { overflow-x: auto; scrollbar-width: none; }
+  .lp-marquee-mask::-webkit-scrollbar { display: none; }
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+
+html, body {
+  background: var(--color-bg-base);
+  color: var(--color-text-body);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono { font-family: var(--font-geist-mono), monospace; }
+
+/* ============================================================
+   GLASSMORPHISM UTILITIES  (dark app pages)
+   ============================================================ */
+
+.glass {
+  will-change: transform;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.glass-blue {
+  will-change: transform;
+  background: rgba(0, 102, 255, 0.05);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border: 1px solid rgba(0, 102, 255, 0.20);
+  box-shadow: 0 0 30px rgba(0, 102, 255, 0.08),
+              inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+}
+
+.glass-heavy {
+  background: rgba(8, 10, 15, 0.85);
+  backdrop-filter: blur(40px) saturate(160%);
+  -webkit-backdrop-filter: blur(40px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  transition: background 0.25s ease, border-color 0.25s ease,
+              box-shadow 0.25s ease, transform 0.25s ease;
+}
+.glass-card:hover {
+  background: rgba(0, 102, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-color: rgba(0, 102, 255, 0.20);
+  box-shadow: var(--glow-sm);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .glass      { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .glass-blue { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .glass-card { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .glass-card:active {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+}
+
+/* ============================================================
+   LIGHT CARD UTILITY  (landing page)
+   ============================================================ */
+
+.lp-card {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+}
+
+/* ============================================================
+   FIND PAGE — light "app" surfaces & controls (scoped to .lp-scene)
+   Re-skins the conversational Find flow into the landing language:
+   off-white surfaces, sapphire controls, gold text emphasis. These
+   replace the dark-only glass/btn-frost utilities on this page.
+   ============================================================ */
+
+/* Soft off-white panel — the chat stream + neutral surfaces */
+.lp-scene .lp-surface {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--lp-line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+/* Tinted blue-wash panel — active question card / live tracker */
+.lp-scene .lp-panel-blue {
+  background: var(--lp-blue-soft);
+  border: 1px solid rgba(27, 77, 209, 0.18);
+  border-radius: 16px;
+}
+
+/* Sapphire button — the 30% blue; surfaces/buttons (not royal, that's links) */
+.lp-scene .lp-btn-blue {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
+  background: var(--lp-blue-deep); color: #FBFCFE; font-weight: 600;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(19, 49, 110, 0.22), 0 1px 2px rgba(20, 30, 55, 0.10);
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.lp-scene .lp-btn-blue:hover:not(:disabled) {
+  background: #1A4090;
+  box-shadow: 0 8px 20px rgba(19, 49, 110, 0.30);
+  transform: translateY(-1px);
+}
+.lp-scene .lp-btn-blue:disabled { opacity: 0.45; box-shadow: none; transform: none; cursor: not-allowed; }
+
+/* Selectable option chip-button (question cards) */
+.lp-scene .lp-opt {
+  background: var(--lp-paper-2);
+  border: 1px solid var(--lp-line);
+  color: var(--color-text-body);
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+.lp-scene .lp-opt:hover:not(:disabled) {
+  border-color: rgba(27, 77, 209, 0.45);
+  background: var(--lp-accent-soft);
+}
+.lp-scene .lp-opt[data-selected="true"] {
+  background: var(--lp-blue-soft);
+  border-color: var(--lp-accent);
+  color: var(--lp-ink);
+}
+
+/* ============================================================
+   GLOW  (dark only)
+   ============================================================ */
+
+.glow-sm  { box-shadow: var(--glow-sm); }
+.glow-md  { box-shadow: var(--glow-md); }
+.glow-lg  { box-shadow: var(--glow-lg); }
+
+/* ============================================================
+   SCROLLBARS
+   ============================================================ */
+
+.panel-scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+.panel-scroll::-webkit-scrollbar       { width: 6px; }
+.panel-scroll::-webkit-scrollbar-track { background: transparent; }
+.panel-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+}
+.panel-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 102, 255, 0.4);
+}
+
+/* ============================================================
+   SPOTLIGHT SCENE  (dark app pages)
+   ============================================================ */
+
+.store-scene {
+  position: relative;
+  background: #000;
+  isolation: isolate;
+  min-height: 100vh;
+}
+
+.store-scene::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      1400px 1000px at 50% 22%,
+      rgba(56, 139, 253, 0.30) 0%,
+      rgba(56, 139, 253, 0.18) 18%,
+      rgba(30, 100, 240, 0.10) 35%,
+      rgba(0, 102, 255, 0.05) 55%,
+      rgba(0, 0, 0, 0)        80%
+    ),
+    radial-gradient(
+      800px 600px at 80% 55%,
+      rgba(0, 102, 255, 0.06) 0%,
+      rgba(0, 0, 0, 0)        60%
+    );
+}
+
+.store-scene > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+   LANDING PAGE SCENE  (light)
+   ============================================================ */
+
+.lp-scene {
+  position: relative;
+  background: var(--color-bg-base);
+  isolation: isolate;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Ambient brand auras — soft saffron + azure glows distributed down the page so
+   the warm light surface has depth and colour without going flat or bright.
+   Absolute (covers the full document height) so the colour travels as you scroll.
+   Low opacity keeps text contrast intact. */
+.lp-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-repeat: no-repeat;
+  background-image:
+    radial-gradient(760px 520px at 8% 1%,   rgba(27,77,209,0.10),  transparent 68%),
+    radial-gradient(720px 520px at 94% 9%,  rgba(59,179,255,0.12), transparent 68%),
+    radial-gradient(760px 560px at 2% 40%,  rgba(194,161,74,0.10), transparent 70%),
+    radial-gradient(820px 620px at 98% 64%, rgba(27,77,209,0.09),  transparent 70%),
+    radial-gradient(900px 640px at 30% 92%, rgba(59,179,255,0.09), transparent 72%);
+}
+
+.lp-scene > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-slide-in { animation: fadeSlideIn 0.3s ease both; }
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeSlideUp 0.5s cubic-bezier(0.22,1,0.36,1) both; }
+.fade-up-d1 { animation-delay: 0.10s; }
+.fade-up-d2 { animation-delay: 0.20s; }
+.fade-up-d3 { animation-delay: 0.30s; }
+.fade-up-d4 { animation-delay: 0.40s; }
+
+@keyframes subtlePulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.7; }
+}
+
+/* ============================================================
+   LANDING — "TRACE" INSTRUMENT BROADSHEET  (light, .lp-scene only)
+   A single signal-trace threads the document; typography is the
+   instrument's voice (Geist Mono display). Scoped under .lp-scene so
+   nothing leaks into the dark app pages.
+   ============================================================ */
+
+.lp-mono { font-family: var(--font-geist-mono), ui-monospace, monospace; }
+.lp-num  { font-family: var(--font-geist-mono), monospace; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+
+/* The document frame — a printed-plate border on large screens ------------- */
+.lp-doc { max-width: 1200px; margin: 0 auto; position: relative; }
+@media (min-width: 1024px) {
+  .lp-doc { border-left: 1px solid var(--lp-line); border-right: 1px solid var(--lp-line); }
+}
+
+/* Section shell + horizontal rule between sections ------------------------- */
+.lp-sec { position: relative; padding-left: 1.5rem; padding-right: 1.5rem; }
+@media (min-width: 640px)  { .lp-sec { padding-left: 2.5rem; padding-right: 2.5rem; } }
+@media (min-width: 1024px) { .lp-sec { padding-left: 3.5rem; padding-right: 3.5rem; } }
+.lp-hr { height: 1px; background: var(--lp-line); border: 0; width: 100%; }
+.lp-rule { height: 1px; background: var(--lp-line); border: 0; width: 100%; }
+
+/* Corner coordinate ticks (engineering-plate registration) ----------------- */
+.lp-coord {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-text-disabled);
+}
+
+/* Vertical edge label — the running title block, far-left of viewport ------ */
+.lp-edge {
+  position: fixed; left: 16px; top: 50%; transform: translateY(-50%);
+  writing-mode: vertical-rl; rotate: 180deg;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px; letter-spacing: 0.42em; text-transform: uppercase;
+  color: var(--color-text-disabled); z-index: 30; pointer-events: none;
+  display: flex; align-items: center; gap: 1.2em;
+}
+.lp-edge::before { content: ""; height: 46px; width: 1px; background: var(--lp-line-strong); }
+
+/* Figure / section label — "FIG.04 / DATASHEET" --------------------------- */
+.lp-fig {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--color-text-muted);
+  display: inline-flex; align-items: center; gap: 0.7em;
+}
+.lp-fig b { color: var(--lp-accent); font-weight: 500; }
+.lp-fig::before {
+  content: ""; width: 26px; height: 1px; background: var(--lp-accent);
+  display: inline-block; flex-shrink: 0;
+}
+
+/* Display type — the machine voice ---------------------------------------- */
+.lp-display {
+  font-family: var(--font-geist-mono), monospace;
+  font-weight: 500; letter-spacing: -0.045em; line-height: 0.98;
+  color: var(--lp-ink); text-wrap: balance;
+}
+.lp-display-sans {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-weight: 600; letter-spacing: -0.03em; line-height: 1.04;
+  color: var(--lp-ink); text-wrap: balance;
+}
+.lp-accent { color: var(--lp-accent); }
+.lp-strike { position: relative; color: var(--color-text-muted); white-space: nowrap; }
+.lp-strike::after {
+  content: ""; position: absolute; left: -2%; right: -2%; top: 52%; height: 2px;
+  background: var(--color-error); transform: scaleX(0); transform-origin: left;
+  animation: lpStrike .5s cubic-bezier(.7,0,.3,1) .9s forwards;
+}
+@keyframes lpStrike { to { transform: scaleX(1); } }
+
+/* Logo mark — transistor-ish stacked pads --------------------------------- */
+.lp-logo-mark {
+  width: 20px; height: 20px; display: grid;
+  grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; flex-shrink: 0;
+}
+.lp-logo-mark span { background: var(--lp-ink); border-radius: 1.5px; transition: background .3s ease, transform .3s ease; }
+.lp-logo-mark span:nth-child(1) { background: var(--lp-accent); }
+.group:hover .lp-logo-mark span:nth-child(4) { background: var(--lp-accent); }
+.group:hover .lp-logo-mark span:nth-child(1) { transform: scale(0.82); }
+
+/* CTAs — sharp instrument buttons ----------------------------------------- */
+.lp-cta-dark {
+  display: inline-flex; align-items: center; gap: 0.5em;
+  padding: 0.5rem 0.9rem; background: var(--lp-ink); color: #FAF9F4;
+  font-size: 12.5px; font-weight: 500; border-radius: 6px;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.lp-cta-dark:hover { background: #1A1D24; box-shadow: 0 6px 18px rgba(11,13,18,0.22); transform: translateY(-1px); }
+.lp-cta-arrow { transition: transform .2s ease; }
+.lp-cta-dark:hover .lp-cta-arrow, .lp-cta-primary:hover .lp-cta-arrow,
+.lp-cta-gold:hover .lp-cta-arrow { transform: translateX(3px); }
+
+/* Gold pill CTA — the 10% accent, near-black text for crisp luxury contrast */
+.lp-cta-gold {
+  display: inline-flex; align-items: center; gap: 0.45em;
+  padding: 0.5rem 1rem; background: var(--lp-gold); color: #181410;
+  font-size: 13px; font-weight: 600; border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(20,30,55,0.12);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.lp-cta-gold:hover { background: #B8973E; box-shadow: 0 6px 16px rgba(194,161,74,0.40); transform: translateY(-1px); }
+
+.lp-cta-primary {
+  display: inline-flex; align-items: center; gap: 0.55em;
+  padding: 0.95rem 1.5rem; border-radius: 9px;
+  background: var(--lp-blue-deep); color: #FBFCFE; font-weight: 600; font-size: 14.5px;
+  letter-spacing: -0.005em;
+  box-shadow: 0 2px 6px rgba(19,49,110,0.26), 0 1px 2px rgba(20,30,55,0.12);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.lp-cta-primary:hover { transform: translateY(-2px); background: #1A4090; box-shadow: 0 16px 34px rgba(19,49,110,0.34); }
+
+.lp-cta-ghost {
+  display: inline-flex; align-items: center; gap: 0.55em;
+  padding: 0.95rem 1.35rem; border-radius: 8px;
+  border: 1px solid var(--lp-line-strong); color: var(--lp-ink);
+  font-weight: 500; font-size: 14.5px; background: transparent;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+.lp-cta-ghost:hover { border-color: var(--lp-ink); background: var(--lp-paper-2); transform: translateY(-2px); }
+
+/* Tags — refined sans labels (sans, not mono, to read premium not techy) --- */
+.lp-chip {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 12px; font-weight: 500; letter-spacing: 0;
+  padding: 0.32rem 0.65rem; border-radius: 7px;
+  border: 1px solid var(--lp-line); background: var(--lp-paper-2);
+  color: var(--color-text-body);
+  display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap;
+}
+.lp-chip-accent { border-color: rgba(26,80,232,0.30); background: var(--lp-accent-soft); color: var(--lp-accent); }
+
+/* Crop / registration marks ----------------------------------------------- */
+.lp-mark { position: absolute; width: 9px; height: 9px; pointer-events: none; z-index: 2; }
+.lp-mark::before, .lp-mark::after { content: ""; position: absolute; background: var(--lp-accent); }
+.lp-mark::before { width: 9px; height: 1.5px; top: 0; left: 0; }
+.lp-mark::after  { width: 1.5px; height: 9px; top: 0; left: 0; }
+.lp-mark-tl { top: -1px; left: -1px; }
+.lp-mark-tr { top: -1px; right: -1px; transform: scaleX(-1); }
+.lp-mark-bl { bottom: -1px; left: -1px; transform: scaleY(-1); }
+.lp-mark-br { bottom: -1px; right: -1px; transform: scale(-1, -1); }
+
+/* Flat technical card (no soft SaaS look) --------------------------------- */
+.lp-panel {
+  background: var(--lp-paper-2); border: 1px solid var(--lp-line); border-radius: 8px;
+}
+
+/* Meter — instrument "settling into its value" ---------------------------- */
+.lp-meter { font-family: var(--font-geist-mono), monospace; }
+.lp-meter + .lp-meter { margin-top: 0.7rem; }
+.lp-meter-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.3rem; }
+.lp-meter-label { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); }
+.lp-meter-value { font-size: 12px; color: var(--lp-ink); font-variant-numeric: tabular-nums; font-weight: 500; }
+.lp-meter-track { position: relative; height: 8px; border-radius: 2px; background: rgba(11,13,18,0.07); overflow: hidden; }
+.lp-meter-fill {
+  position: absolute; left: 0; top: 0; height: 100%; border-radius: 2px;
+  background: var(--lp-accent);
+  transition: width 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lp-meter-ticks span { position: absolute; top: 0; height: 100%; width: 1px; background: var(--lp-paper-2); opacity: 0.7; }
+
+/* Datasheet table --------------------------------------------------------- */
+.lp-ds { font-family: var(--font-geist-mono), monospace; font-size: 12px; }
+.lp-ds-row { display: flex; justify-content: space-between; gap: 1.25rem; padding: 0.5rem 0; border-bottom: 1px dashed var(--lp-line); }
+.lp-ds-row:last-child { border-bottom: 0; }
+.lp-ds-key { color: var(--color-text-muted); white-space: nowrap; }
+.lp-ds-val { color: var(--lp-ink); text-align: right; }
+
+/* Bill-of-materials index (brand lineup) ---------------------------------- */
+.lp-idx-row {
+  display: flex; align-items: baseline; gap: 0.75rem;
+  padding: 0.7rem 0; border-bottom: 1px solid var(--lp-line);
+  font-family: var(--font-geist-mono), monospace;
+  transition: color .2s ease, padding-left .25s ease;
+}
+.lp-idx-row:hover { padding-left: 0.4rem; color: var(--lp-accent); }
+.lp-idx-num { font-size: 10.5px; color: var(--color-text-disabled); width: 2.2rem; flex-shrink: 0; }
+.lp-idx-name { font-size: 14px; color: var(--lp-ink); letter-spacing: -0.01em; }
+.lp-idx-row:hover .lp-idx-name { color: var(--lp-accent); }
+.lp-idx-dot { margin-left: auto; width: 5px; height: 5px; border-radius: 1px; background: var(--lp-accent); }
+.lp-idx-row.is-planned .lp-idx-name { color: var(--color-text-disabled); }
+.lp-idx-row.is-planned .lp-idx-dot { background: transparent; border: 1px dashed var(--color-text-disabled); }
+
+/* Editorial pull-quote ----------------------------------------------------- */
+.lp-quote { position: relative; padding-top: 1.6rem; }
+.lp-quote::before {
+  content: "\201C"; position: absolute; top: -0.55rem; left: -0.2rem;
+  font-family: var(--font-geist-sans), serif; font-size: 60px; line-height: 1;
+  color: var(--lp-accent); opacity: 0.9;
+}
+
+/* Pipeline node ----------------------------------------------------------- */
+.lp-node { position: relative; }
+.lp-node-dot {
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--lp-paper); border: 2px solid var(--lp-accent);
+}
+
+/* The signal trace — self-drawing SVG path -------------------------------- */
+.lp-draw { stroke-dasharray: 2000; stroke-dashoffset: 2000; }
+.lp-draw-load { animation: lpDraw 2.4s cubic-bezier(.55,0,.1,1) .3s forwards; }
+.is-in .lp-draw-inview { animation: lpDraw 1.9s cubic-bezier(.55,0,.1,1) forwards; }
+@keyframes lpDraw { to { stroke-dashoffset: 0; } }
+.lp-trace-dot { opacity: 0; animation: lpDotIn .5s ease 2.2s forwards; transform-origin: center; }
+@keyframes lpDotIn { to { opacity: 1; } }
+.lp-trace-pulse { animation: lpPulse 2.4s ease-in-out 2.6s infinite; }
+@keyframes lpPulse { 0%,100% { r: 4; opacity: 1; } 50% { r: 6.5; opacity: .55; } }
+
+/* Reveal on scroll -------------------------------------------------------- */
+.lp-reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(0.22,1,0.36,1), transform .7s cubic-bezier(0.22,1,0.36,1); }
+.lp-reveal.is-in { opacity: 1; transform: none; }
+
+/* Animated accent underline ------------------------------------------------ */
+.lp-ul { position: relative; white-space: nowrap; }
+.lp-ul::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0.02em; height: 0.09em;
+  background: var(--lp-accent); transform: scaleX(0); transform-origin: left;
+  animation: lpUnderline 1s cubic-bezier(0.22,1,0.36,1) 0.55s forwards;
+}
+@keyframes lpUnderline { to { transform: scaleX(1); } }
+
+/* "Live" status dot ------------------------------------------------------- */
+.lp-live-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--color-done); box-shadow: 0 0 0 0 rgba(30,142,74,0.5); animation: lpPing 2.4s ease-out infinite; flex-shrink: 0; }
+@keyframes lpPing { 0% { box-shadow: 0 0 0 0 rgba(30,142,74,0.45); } 70%,100% { box-shadow: 0 0 0 6px rgba(30,142,74,0); } }
+
+/* Page-load stagger -------------------------------------------------------- */
+.lp-rise { opacity: 0; animation: lpRise .75s cubic-bezier(0.22,1,0.36,1) forwards; }
+@keyframes lpRise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.lp-d1 { animation-delay: .05s; } .lp-d2 { animation-delay: .16s; } .lp-d3 { animation-delay: .27s; }
+.lp-d4 { animation-delay: .38s; } .lp-d5 { animation-delay: .49s; } .lp-d6 { animation-delay: .60s; }
+
+/* Reduced motion — snap to final state ------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .lp-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .lp-meter-fill { transition: none !important; }
+  .lp-rise { opacity: 1 !important; animation: none !important; }
+  .lp-ul::after { transform: scaleX(1); animation: none !important; }
+  .lp-strike::after { transform: scaleX(1); animation: none !important; }
+  .lp-draw, .lp-draw-load, .is-in .lp-draw-inview { stroke-dashoffset: 0 !important; animation: none !important; }
+  .lp-trace-dot { opacity: 1 !important; animation: none !important; }
+  .lp-trace-pulse { animation: none !important; }
+  .lp-live-dot { animation: none !important; }
+  .fade-up, .fade-slide-in { animation: none !important; }
+  .lp-cta-dark, .lp-cta-primary, .lp-cta-ghost, .lp-logo-mark span, .lp-idx-row { transition: none !important; }
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  body { background: var(--background); color: var(--foreground); }
+}

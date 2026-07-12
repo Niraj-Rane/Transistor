@@ -1,0 +1,56 @@
+{
+  "url": "{{URL}}",
+  "actions": [
+    {
+      "type": "wait",
+      "milliseconds": 4000
+    },
+    {
+      "type": "wait",
+      "selector": ".product-specs__highlights-list"
+    },
+    {
+      "type": "executeJavascript",
+      "script": "document.querySelector('#wm-ipp-base')?.remove();"
+    },
+    {
+      "type": "wait",
+      "milliseconds": 2000
+    },
+    {
+      "type": "executeJavascript",
+      "script": "document.querySelectorAll('.product-details-anchor-navi').forEach(e => e.remove());"
+    },
+    {
+      "type": "executeJavascript",
+      "script": "document.querySelector('.show_btn')?.click();"
+    },
+    {
+      "type": "wait",
+      "milliseconds": 2000
+    },
+    {
+      "type": "screenshot",
+      "fullPage": true
+    },
+    {
+      "type": "executeJavascript",
+      "script": "var c = document.querySelector('.product-specs__highlights-wrap'); if (c) { document.body.innerHTML = c.outerHTML; document.body.style.margin = '0'; }"
+    },
+    {
+      "type": "wait",
+      "milliseconds": 1000
+    },
+    {
+      "type": "screenshot",
+      "fullPage": true
+    }
+  ],
+  "formats": [
+    "markdown"
+  ],
+  "timeout": 60000,
+  "waitFor": 1000,
+  "blockAds": true,
+  "onlyMainContent": false
+}

@@ -1,0 +1,1004 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+
+:root {
+  /* Backgrounds */
+  --color-bg-base:       #080A0F;
+  --color-bg-surface:    #0D1117;
+  --color-bg-elevated:   #161B22;
+
+  /* Borders */
+  --color-border:        #1C2333;
+  --color-border-subtle: #0F1319;
+
+  /* Brand blue */
+  --color-blue-primary:  #0066FF;
+  --color-blue-hover:    #3385FF;
+
+  /* Typography */
+  --color-text-primary:  #FFFFFF;
+  --color-text-body:     #CDD9E5;
+  --color-text-muted:    #8B949E;
+  --color-text-disabled: #484F58;
+
+  /* Pipeline status colours */
+  --color-pending:   #8B949E;
+  --color-running:   #388BFD;
+  --color-partial:   #D29922;
+  --color-raw:       #F0C040;
+  --color-done:      #2EA043;
+  --color-error:     #F85149;
+  --color-conflict:  #D29922;
+  --color-ai:        #A371F7;
+
+  /* Glow system */
+  --glow-sm:   0 0 8px  rgba(0, 102, 255, 0.25);
+  --glow-md:   0 0 20px rgba(0, 102, 255, 0.30), 0 0 60px rgba(0, 102, 255, 0.10);
+  --glow-lg:   0 0 40px rgba(0, 102, 255, 0.35), 0 0 80px rgba(0, 102, 255, 0.15);
+
+  /* shadcn/ui semantic tokens — mapped to our dark palette */
+  --background:            #080A0F;
+  --foreground:            #CDD9E5;
+  --card:                  #0D1117;
+  --card-foreground:       #CDD9E5;
+  --popover:               #161B22;
+  --popover-foreground:    #CDD9E5;
+  --primary:               #0066FF;
+  --primary-foreground:    #FFFFFF;
+  --secondary:             #161B22;
+  --secondary-foreground:  #CDD9E5;
+  --muted:                 #161B22;
+  --muted-foreground:      #8B949E;
+  --accent:                #161B22;
+  --accent-foreground:     #CDD9E5;
+  --destructive:           #F85149;
+  --destructive-foreground:#FFFFFF;
+  --border:                #1C2333;
+  --input:                 #1C2333;
+  --ring:                  #0066FF;
+  --radius:                0.5rem;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+
+html, body {
+  background: var(--color-bg-base);
+  color: var(--color-text-body);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono { font-family: var(--font-geist-mono), monospace; }
+
+/* ============================================================
+   GLASSMORPHISM UTILITIES
+   ============================================================ */
+
+.glass {
+  will-change: transform;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.glass-blue {
+  will-change: transform;
+  background: rgba(0, 102, 255, 0.05);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border: 1px solid rgba(0, 102, 255, 0.20);
+  box-shadow: 0 0 30px rgba(0, 102, 255, 0.08),
+              inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+}
+
+.glass-heavy {
+  background: rgba(8, 10, 15, 0.92);
+  backdrop-filter: blur(40px) saturate(160%);
+  -webkit-backdrop-filter: blur(40px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-glow {
+  background: rgba(0, 102, 255, 0.04);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(0, 102, 255, 0.15);
+  box-shadow: 0 0 60px  rgba(0, 102, 255, 0.12),
+              0 0 120px rgba(0, 102, 255, 0.06),
+              inset 0 1px 0 rgba(255, 255, 255, 0.08),
+              inset 0 -1px 0 rgba(0, 102, 255, 0.10);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  transition: background 0.25s ease, border-color 0.25s ease,
+              box-shadow 0.25s ease, transform 0.25s ease;
+}
+.glass-card:hover {
+  background: rgba(0, 102, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-color: rgba(0, 102, 255, 0.20);
+  box-shadow: var(--glow-sm);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .glass          { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .glass-blue     { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .glass-card     { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .glass-card:active {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+}
+
+/* ============================================================
+   GLOW UTILITIES
+   ============================================================ */
+
+.glow-sm  { box-shadow: var(--glow-sm); }
+.glow-md  { box-shadow: var(--glow-md); }
+.glow-lg  { box-shadow: var(--glow-lg); }
+
+/* ============================================================
+   ANIMATED BORDER SWEEP
+   ============================================================ */
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Pill wrapper that stays pill-shaped on desktop but becomes a
+   rounded-rect on mobile when inner items stack vertically */
+@media (max-width: 639px) {
+  .pill-stack-responsive {
+    border-radius: 36px !important;
+  }
+}
+
+@keyframes border-sweep {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+.border-sweep {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--color-bg-surface), var(--color-bg-surface)) padding-box,
+    linear-gradient(
+      90deg,
+      transparent            0%,
+      transparent           30%,
+      rgba(0, 102, 255, 0.6) 45%,
+      rgba(0, 170, 255, 1.0) 50%,
+      rgba(0, 102, 255, 0.6) 55%,
+      transparent           70%,
+      transparent          100%
+    ) border-box;
+  background-size: 300% 100%;
+  animation: border-sweep 2.4s linear infinite;
+}
+
+.border-sweep-slow {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--color-bg-surface), var(--color-bg-surface)) padding-box,
+    linear-gradient(
+      90deg,
+      transparent             0%,
+      transparent            35%,
+      rgba(0, 102, 255, 0.35) 48%,
+      rgba(0, 170, 255, 0.6)  50%,
+      rgba(0, 102, 255, 0.35) 52%,
+      transparent            65%,
+      transparent           100%
+    ) border-box;
+  background-size: 300% 100%;
+  animation: border-sweep 4s linear infinite;
+}
+
+/* ============================================================
+   STATUS DOT ANIMATIONS
+   ============================================================ */
+
+@keyframes status-pulse {
+  0%, 100% { opacity: 1;   transform: scale(1); }
+  50%      { opacity: 0.4; transform: scale(0.85); }
+}
+.status-pulse {
+  animation: status-pulse 1.5s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+/* ============================================================
+   ADMIN LAYOUT UTILITIES
+   ============================================================ */
+
+.panel-scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+.panel-scroll::-webkit-scrollbar       { width: 4px; }
+.panel-scroll::-webkit-scrollbar-track { background: transparent; }
+.panel-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+}
+.panel-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 102, 255, 0.4);
+}
+
+.evidence-highlight {
+  background: rgba(0, 102, 255, 0.25);
+  border-radius: 2px;
+  outline: 1px solid rgba(0, 170, 255, 0.5);
+  transition: background 0.2s ease;
+}
+
+/* Field flash — two attention blinks when a staging breadcrumb jumps here */
+@keyframes field-flash {
+  0%, 100%   { background: transparent;                 box-shadow: 0 0 0 0 rgba(0, 170, 255, 0); }
+  20%, 70%   { background: rgba(0, 102, 255, 0.22);      box-shadow: 0 0 0 2px rgba(0, 170, 255, 0.5) inset; }
+}
+.field-flash {
+  animation: field-flash 0.55s ease-in-out 2;
+  border-radius: 6px;
+}
+
+/* ============================================================
+   ADMIN PAGES — SPOTLIGHT BACKGROUND + FROSTY GLASS
+   ============================================================ */
+
+.scraper-scene, .admin-scene {
+  position: relative;
+  background: #000;
+  isolation: isolate; /* keep blend modes contained */
+  min-height: calc(100vh - 3rem); /* 3rem = h-12 navbar; ensures bg fills below-fold even on sparse pages */
+}
+
+.scraper-scene::before, .admin-scene::before {
+  content: "";
+  position: fixed;   /* fixed = always viewport-relative; spotlight won't drift down as page grows */
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    /* Primary spotlight — centered on the title area */
+    radial-gradient(
+      1400px 1000px at 50% 28%,
+      rgba(56, 139, 253, 0.38) 0%,
+      rgba(56, 139, 253, 0.24) 18%,
+      rgba(30, 100, 240, 0.14) 35%,
+      rgba(0, 102, 255, 0.06) 55%,
+      rgba(0, 0, 0, 0)        80%
+    ),
+    /* Secondary ambient — subtle fill to the right */
+    radial-gradient(
+      800px 600px at 80% 55%,
+      rgba(0, 102, 255, 0.07) 0%,
+      rgba(0, 0, 0, 0)        60%
+    );
+}
+
+.scraper-scene > *, .admin-scene > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Frosty glass panel (outer wrapper around all three pills) ─
+   Dark fill, strong top-edge highlight, subtle blue luminosity,
+   realistic glass depth from multi-layer inset shadows. */
+.frosty {
+  position: relative;
+  will-change: transform;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(120, 180, 255, 0.07) 0%,
+      rgba(60, 120, 220, 0.03) 30%,
+      rgba(0, 0, 0, 0) 60%
+    ),
+    rgba(6, 8, 14, 0.65);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  border: 1px solid rgba(140, 180, 255, 0.13);
+  border-top-color: rgba(180, 210, 255, 0.22);
+  border-radius: 9999px;
+  box-shadow:
+    /* bright top-edge bevel */
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 2px 4px rgba(120, 180, 255, 0.06),
+    /* bottom shadow for depth */
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.25),
+    /* soft outer glow */
+    0 4px 24px rgba(0, 10, 40, 0.50),
+    0 0 1px rgba(140, 180, 255, 0.10);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* ── Frosty glass — selected state ─────────────────────────────
+   Cyan back-glow + slightly brighter edge. */
+.frosty-selected {
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.25),
+    0 0 24px rgba(56, 189, 248, 0.40),
+    0 0 60px rgba(56, 189, 248, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* ── Inner pill items (Select Brand / Model / Site) ──────────
+   Darker recessed glass with blue luminosity, strong bevel edges
+   giving a realistic inset-glass card look. */
+.frosty-item {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(130, 180, 255, 0.12) 0%,
+      rgba(80, 140, 240, 0.06) 35%,
+      rgba(40, 80, 180, 0.03) 60%,
+      rgba(0, 0, 0, 0) 100%
+    ),
+    rgba(8, 12, 24, 0.60);
+  border: 1px solid rgba(140, 185, 255, 0.16);
+  border-top-color: rgba(180, 215, 255, 0.28);
+  border-bottom-color: rgba(60, 80, 140, 0.08);
+  border-radius: 9999px;
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  box-shadow:
+    /* top bevel — bright glass edge */
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 2px 6px rgba(120, 170, 255, 0.08),
+    /* inner frost haze */
+    inset 0 0 16px rgba(80, 140, 240, 0.06),
+    /* bottom shadow — recessed depth */
+    inset 0 -1px 0 rgba(0, 0, 0, 0.50),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.25),
+    /* outer shadow */
+    0 2px 10px rgba(0, 0, 0, 0.40);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.frosty-item:hover {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(130, 185, 255, 0.16) 0%,
+      rgba(80, 145, 240, 0.08) 35%,
+      rgba(40, 80, 180, 0.04) 60%,
+      rgba(0, 0, 0, 0) 100%
+    ),
+    rgba(8, 12, 24, 0.60);
+  border-color: rgba(150, 195, 255, 0.25);
+  border-top-color: rgba(200, 225, 255, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 2px 6px rgba(120, 170, 255, 0.10),
+    inset 0 0 20px rgba(80, 140, 240, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.20),
+    0 2px 10px rgba(0, 0, 0, 0.40);
+}
+.frosty-item-selected {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(30, 80, 200, 0.14) 0%,
+      rgba(20, 60, 160, 0.06) 45%,
+      rgba(0, 0, 0, 0) 100%
+    ),
+    rgba(6, 10, 22, 0.72);
+  border-color: rgba(60, 130, 220, 0.40);
+  border-top-color: rgba(80, 150, 240, 0.45);
+  box-shadow:
+    /* inner bevel */
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 2px 6px rgba(40, 100, 220, 0.08),
+    /* subtle inner glow — light passing through glass */
+    inset 0 0 18px rgba(30, 80, 200, 0.10),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+    /* back-light aura — deep blue, not cyan */
+    0 0 10px rgba(30, 80, 200, 0.45),
+    0 0 25px rgba(20, 60, 180, 0.30),
+    0 0 55px rgba(15, 50, 160, 0.18),
+    0 0 90px rgba(10, 40, 140, 0.08);
+}
+
+/* Variant: rectangular frosty (for floating menus) */
+.frosty-rect {
+  position: relative;
+  will-change: transform;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(100, 160, 255, 0.06) 0%,
+      rgba(0, 0, 0, 0) 40%
+    ),
+    rgba(6, 8, 14, 0.82);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  border: 1px solid rgba(120, 160, 255, 0.12);
+  border-top-color: rgba(160, 200, 255, 0.20);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 2px 4px rgba(100, 160, 255, 0.04),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 12px 40px rgba(0, 0, 0, 0.55),
+    0 0 1px rgba(140, 180, 255, 0.08);
+}
+
+/* Rectangular variant of frosty-item for menu rows */
+.frosty-menu-item {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.frosty-menu-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.frosty-menu-item-selected {
+  background:
+    linear-gradient(180deg, rgba(56, 189, 248, 0.14) 0%, rgba(56, 189, 248, 0.04) 100%),
+    rgba(0, 0, 0, 0.55);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow:
+    0 0 14px rgba(56, 189, 248, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* ── Blue frosted button (the Trigger) ────────────────────────
+   Translucent blue with depth + cyan outer glow. */
+.btn-frost-blue {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(125, 211, 252, 0.40) 0%, rgba(14, 165, 233, 0.35) 50%, rgba(2, 132, 199, 0.45) 100%);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(125, 211, 252, 0.55);
+  border-radius: 9999px;
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 0 24px rgba(56, 189, 248, 0.45),
+    0 0 60px rgba(56, 189, 248, 0.20);
+  transition: box-shadow 0.25s ease, transform 0.15s ease, border-color 0.25s ease;
+}
+.btn-frost-blue:hover:not(:disabled) {
+  border-color: rgba(186, 230, 253, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 0 32px rgba(56, 189, 248, 0.60),
+    0 0 80px rgba(56, 189, 248, 0.28);
+  transform: translateY(-1px);
+}
+.btn-frost-blue:active:not(:disabled) {
+  transform: translateY(0);
+}
+.btn-frost-blue:disabled {
+  cursor: not-allowed;
+}
+
+/* ── Shimmer loading animation for frosty pills ────────────── */
+@keyframes frosty-shimmer-sweep {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.frosty-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.08) 40%,
+    rgba(56, 189, 248, 0.15) 50%,
+    rgba(56, 189, 248, 0.08) 60%,
+    transparent 100%
+  );
+  animation: frosty-shimmer-sweep 1.6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================================
+   SHADCN BASE LAYER
+   ============================================================ */
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+}
+
+/* ── Page vertical scrollbar — custom-styled to match .panel-scroll ── */
+/* Visible but slim, like the Jarvis right-panel scrollbar. */
+html {
+  scrollbar-width: thin;                                   /* Firefox */
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;   /* thumb, track */
+}
+html::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+html::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+}
+html::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 102, 255, 0.4);
+}
+
+/* ── Navbar link strip: scrollable but no visible scrollbar ── */
+.navbar-scroll {
+  scrollbar-width: none;          /* Firefox */
+  -ms-overflow-style: none;       /* old Edge */
+}
+.navbar-scroll::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;                  /* WebKit */
+}
+
+/* ============================================================
+   LIGHT THEME — ".lp-scene" (admin migration; scraper first)
+   ------------------------------------------------------------
+   Ported from the user frontend's luxury-professional system and
+   adapted for tool UI: restrained colour, familiar controls,
+   Hanken sans for the interface, Fraunces reserved for page titles.
+   Scoped to .lp-scene so not-yet-migrated dark pages are untouched.
+   ============================================================ */
+
+.lp-scene {
+  /* 60% — soft off-white, faintly blue-tinted (never pure #FFF) */
+  --color-bg-base:       #F2F5FA;
+  --color-bg-surface:    #FAFBFE;
+  --color-bg-elevated:   #E9EEF6;
+
+  --color-border:        #DCE3EF;
+  --color-border-subtle: #E8EDF5;
+
+  /* 30% — royal/sapphire blue (trust) */
+  --color-blue-primary:  #1B4DD1;
+  --color-blue-hover:    #163FAE;
+
+  /* Ink + slate body — tie neutrals to the blue */
+  --color-text-primary:  #16223C;
+  --color-text-body:     #3A465C;
+  --color-text-muted:    #5E6A82;
+  /* Faintest tier — lifted from #97A1B5 so secondary text (ids, timestamps,
+     counts) clears ~3.9:1 on the off-white; still a clear step below muted. */
+  --color-text-disabled: #6E7787;
+
+  /* Pipeline status — remapped to read on light surfaces (AA on #FAFBFE) */
+  --color-pending:   #5E6A82;
+  --color-running:   #1B4DD1;
+  --color-partial:   #9A6B00;
+  --color-raw:       #A87F1A;
+  --color-done:      #1E8E4A;
+  --color-error:     #C2351F;
+  --color-conflict:  #9A6B00;
+  --color-ai:        #6D4CC4;
+
+  /* Brand accents */
+  --lp-ink:          #16223C;
+  --lp-accent:       #1B4DD1;
+  --lp-accent-soft:  rgba(27, 77, 209, 0.08);
+  --lp-blue-deep:    #13316E;
+  --lp-blue-soft:    #E5ECFA;
+  --lp-gold:         #C2A14A;
+  --lp-gold-deep:    #74590F;
+  --lp-gold-text:    #A87F1A;
+  --lp-gold-soft:    rgba(194, 161, 74, 0.16);
+  --lp-line:         rgba(22, 34, 60, 0.12);
+  --lp-line-soft:    rgba(22, 34, 60, 0.07);
+  --lp-line-strong:  rgba(22, 34, 60, 0.20);
+
+  --shadow-card:       0 1px 2px rgba(20,30,55,0.05), 0 8px 24px rgba(20,30,55,0.07);
+  --shadow-card-hover: 0 6px 14px rgba(20,30,55,0.09), 0 20px 44px rgba(20,30,55,0.10);
+  --shadow-float:      0 10px 36px rgba(20,30,55,0.13), 0 2px 8px rgba(20,30,55,0.06);
+
+  color: var(--color-text-body);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Display serif — page titles ONLY, never UI labels (product register rule) */
+.lp-serif      { font-family: var(--font-display), Georgia, serif; font-weight: 500; }
+.lp-serif-bold { font-family: var(--font-display), Georgia, serif; font-weight: 600; }
+
+/* Gold accent chip (the 10%) — readable gold-ink on a soft gold wash, hairline ring */
+.lp-warm-chip {
+  font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 0.3rem 0.7rem; border-radius: 999px;
+  background: var(--lp-gold-soft); color: var(--lp-gold-deep);
+  box-shadow: inset 0 0 0 1px rgba(194,161,74,0.34);
+  display: inline-flex; align-items: center; gap: 0.45em; white-space: nowrap;
+}
+
+/* Step numeral — gold-ink coin for the teaching flow (matches .lp-warm-chip) */
+.lp-step-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 999px; flex-shrink: 0;
+  font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums;
+  color: var(--lp-gold-deep); background: var(--lp-gold-soft);
+  box-shadow: inset 0 0 0 1px rgba(194,161,74,0.34);
+}
+
+/* ── Light scene background: calm showroom wash, fixed so it doesn't drift ── */
+.lp-light-scene {
+  position: relative;
+  isolation: isolate;
+  background: var(--color-bg-base);
+  min-height: calc(100vh - 3rem); /* below the h-12 navbar */
+}
+.lp-light-scene::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(1200px 760px at 50% -6%, rgba(27, 77, 209, 0.10) 0%, rgba(27, 77, 209, 0.04) 34%, transparent 62%),
+    radial-gradient(720px 520px at 88% 8%,  rgba(194, 161, 74, 0.08) 0%, transparent 58%);
+}
+.lp-light-scene > * { position: relative; z-index: 1; }
+
+/* ── Grouped control wrapper (the three-field pill) ── */
+.lp-control-group {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  /* Tight, defined elevation (not a wide ghost-card halo) — pairs cleanly with the 1px border. */
+  box-shadow: 0 2px 6px rgba(20, 30, 55, 0.06);
+}
+
+/* ── Field trigger (dropdown) — default / hover / active / disabled ── */
+.lp-field {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
+  color: var(--color-text-primary);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.lp-field:hover:not(.lp-field-disabled) { border-color: #C3CEE0; background: #FFFFFF; }
+.lp-field-active {
+  border-color: var(--color-blue-primary);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px var(--lp-accent-soft);
+}
+.lp-field-disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Floating menu + rows ── */
+.lp-menu {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 13px;
+  box-shadow: var(--shadow-float);
+}
+.lp-menu-item {
+  border-radius: 8px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.lp-menu-item:hover     { background: var(--lp-blue-soft); }
+.lp-menu-item-active    { background: var(--lp-blue-soft); color: var(--color-text-primary); }
+
+/* ── Primary action button (sapphire) ── */
+.lp-btn-blue {
+  background: var(--lp-blue-deep);
+  color: #FBFCFE;
+  border-radius: 12px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(19,49,110,0.22), 0 5px 12px rgba(19,49,110,0.16);
+  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+.lp-btn-blue:hover:not(:disabled) {
+  background: #0F2858;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(19,49,110,0.26), 0 8px 18px rgba(19,49,110,0.20);
+}
+.lp-btn-blue:active:not(:disabled) { transform: translateY(0); }
+.lp-btn-blue:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+
+/* ── Secondary action button (outline on paper) ── */
+.lp-btn-ghost {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  border-radius: 12px;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+.lp-btn-ghost:hover:not(:disabled) {
+  border-color: #C3CEE0;
+  background: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(20,30,55,0.08);
+  transform: translateY(-1px);
+}
+.lp-btn-ghost:active:not(:disabled) { transform: translateY(0); }
+.lp-btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ── Surface card (panels, status boxes, tables) ── */
+.lp-surface {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+}
+
+/* ── Interactive card (video tiles) — lift conveys hover state ── */
+.lp-card {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+.lp-card:hover {
+  border-color: #C3CEE0;
+  box-shadow: 0 4px 14px rgba(20,30,55,0.10);
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-card:hover, .lp-btn-ghost:hover:not(:disabled) { transform: none; }
+}
+
+/* ── Loading shimmer over a light field ── */
+.lp-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(27, 77, 209, 0.05) 45%,
+    rgba(27, 77, 209, 0.10) 50%,
+    rgba(27, 77, 209, 0.05) 55%,
+    transparent 100%
+  );
+  animation: frosty-shimmer-sweep 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ── Light scrollbar (mirror of .panel-scroll for light surfaces) ── */
+.panel-scroll-light {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(22, 34, 60, 0.18) transparent;
+}
+.panel-scroll-light::-webkit-scrollbar       { width: 8px; height: 8px; }
+.panel-scroll-light::-webkit-scrollbar-track { background: transparent; }
+.panel-scroll-light::-webkit-scrollbar-thumb {
+  background: rgba(22, 34, 60, 0.18);
+  border-radius: 9999px;
+}
+.panel-scroll-light::-webkit-scrollbar-thumb:hover { background: rgba(27, 77, 209, 0.45); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-shimmer { animation: none; }
+}
+
+/* ============================================================
+   ADMIN LOGIN  (/login) — scoped under .lp-login-scene
+   Two-pane threshold: brand rail (left) + form panel (right).
+   Signature: a single gold thread down the rail seam.
+   ============================================================ */
+
+.lp-login-scene {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  background: var(--color-bg-base);
+  color: var(--color-text-body);
+}
+
+/* ── Left rail ─────────────────────────────────────────── */
+.lp-login-rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem clamp(2rem, 5vw, 5rem);
+  overflow: hidden;
+  background:
+    radial-gradient(880px 620px at 12% 0%, rgba(27, 77, 209, 0.12) 0%, rgba(27, 77, 209, 0.04) 40%, transparent 68%),
+    radial-gradient(560px 460px at 96% 92%, rgba(194, 161, 74, 0.10) 0%, transparent 60%),
+    var(--color-bg-surface);
+  border-right: 1px solid var(--lp-line);
+}
+.lp-login-rail-inner { max-width: 30rem; }
+
+.lp-login-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: clamp(2.1rem, 3.4vw, 3rem);
+  line-height: 1;
+  color: var(--color-text-primary);
+  letter-spacing: -0.015em;
+}
+.lp-login-wordmark-dot {
+  width: 0.42rem; height: 0.42rem; border-radius: 999px;
+  background: var(--lp-gold);
+  transform: translateY(-0.15rem);
+}
+.lp-login-tagline {
+  margin-top: 1.15rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  max-width: 24rem;
+}
+.lp-login-note {
+  margin-top: 2.5rem;
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  padding: 0.95rem 1.1rem;
+  border-radius: 12px;
+  background: var(--lp-accent-soft);
+  border: 1px solid rgba(27, 77, 209, 0.14);
+  font-size: 0.855rem;
+  line-height: 1.5;
+  color: var(--color-text-body);
+  max-width: 26rem;
+}
+.lp-login-note-icon {
+  width: 1.05rem; height: 1.05rem; flex-shrink: 0;
+  margin-top: 0.1rem;
+  color: var(--lp-accent);
+}
+/* the signature gold thread */
+.lp-login-thread {
+  position: absolute;
+  top: 12%; bottom: 12%; right: -0.5px;
+  width: 1.5px;
+  background: linear-gradient(180deg, transparent, var(--lp-gold) 22%, var(--lp-gold) 78%, transparent);
+  opacity: 0.55;
+}
+
+/* ── Right panel ───────────────────────────────────────── */
+.lp-login-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem clamp(1.5rem, 4vw, 4rem);
+}
+.lp-login-card {
+  width: 100%;
+  max-width: 25rem;
+}
+
+.lp-login-head { margin-bottom: 1.9rem; }
+.lp-login-chip { margin-bottom: 1rem; }
+.lp-login-title {
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--color-text-primary);
+  letter-spacing: -0.01em;
+}
+.lp-login-sub {
+  margin-top: 0.5rem;
+  font-size: 0.925rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+.lp-login-form { display: flex; flex-direction: column; }
+.lp-login-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-body);
+  margin-bottom: 0.4rem;
+}
+.lp-login-label:not(:first-child) { margin-top: 1.05rem; }
+
+.lp-login-input {
+  width: 100%;
+  height: 2.85rem;
+  padding: 0 0.9rem;
+  font-size: 0.95rem;
+  color: var(--color-text-primary);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.lp-login-input::placeholder { color: var(--color-text-disabled); }
+.lp-login-input:hover:not(:disabled) { border-color: #C3CEE0; background: #FFFFFF; }
+.lp-login-input:focus {
+  outline: none;
+  border-color: var(--color-blue-primary);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px var(--lp-accent-soft);
+}
+.lp-login-input:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.lp-login-input-wrap { position: relative; }
+.lp-login-input-pw { padding-right: 2.8rem; }
+.lp-login-eye {
+  position: absolute;
+  right: 0.35rem; top: 50%; transform: translateY(-50%);
+  width: 2.1rem; height: 2.1rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--color-text-muted);
+  border-radius: 8px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.lp-login-eye:hover { color: var(--color-text-body); background: var(--lp-blue-soft); }
+
+.lp-login-showtoggle {
+  align-self: flex-start;
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--lp-accent);
+}
+.lp-login-showtoggle:hover { color: var(--lp-blue-deep); text-decoration: underline; }
+
+.lp-login-hint {
+  margin-top: 0.7rem;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.lp-login-error {
+  margin-top: 1rem;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--color-error);
+  background: rgba(194, 53, 31, 0.07);
+  border: 1px solid rgba(194, 53, 31, 0.22);
+  border-radius: 10px;
+}
+
+.lp-login-submit {
+  margin-top: 1.5rem;
+  height: 2.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+
+/* ── Responsive: collapse to a single centered panel ───── */
+@media (max-width: 820px) {
+  .lp-login-scene { grid-template-columns: 1fr; }
+  .lp-login-rail {
+    padding: 2.5rem 1.75rem 1.75rem;
+    border-right: none;
+    border-bottom: 1px solid var(--lp-line);
+  }
+  .lp-login-thread { display: none; }
+  .lp-login-note { display: none; }
+  .lp-login-tagline { margin-top: 0.85rem; font-size: 0.95rem; }
+  .lp-login-panel { padding: 2.25rem 1.75rem 3rem; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-login-submit, .lp-login-input { transition: none; }
+}
+

@@ -1,0 +1,26 @@
+{
+  "url": "{{URL}}",
+  "formats": ["markdown"],
+  "waitFor": 2000,
+  "actions": [
+    {
+      "type": "wait",
+      "milliseconds": 3000
+    },
+    {
+      "type": "executeJavascript",
+      "script": "const selectors=['.oppo-navbar-v2-black','.oppo-navbar-v2-light']; selectors.forEach(sel=>{ document.querySelectorAll(sel).forEach(e=>e.remove()); }); document.querySelectorAll('.op-content-wrapper').forEach(e=>{ if(e.offsetHeight<150){ e.remove(); } });"
+    },
+    {
+      "type": "wait",
+      "milliseconds": 2000
+    },
+    {
+      "type": "screenshot",
+      "fullPage": true
+    }
+  ],
+  "onlyMainContent": true,
+  "blockAds": true,
+  "timeout": 60000
+}

@@ -1,0 +1,48 @@
+{
+  "url": "{{URL}}",
+  "actions": [
+    {
+      "type": "wait",
+      "milliseconds": 3000
+    },
+    {
+      "type": "executeJavascript",
+      "script": "document.querySelector('#wm-ipp-base')?.remove();"
+    },
+    {
+      "type": "wait",
+      "milliseconds": 2000
+    },
+    {
+      "type": "executeJavascript",
+      "script": "document.querySelector('.nav-bar.J_navBar')?.remove();"
+    },
+    {
+      "type": "wait",
+      "milliseconds": 2000
+    },
+    {
+      "type": "executeJavascript",
+      "script": "(async () => { const start = Date.now(); while (Date.now() - start < 10000) { const el = [...document.querySelectorAll('*')].find(e => e.textContent.trim() === 'Specs'); if (el) break; await new Promise(r => setTimeout(r, 500)); } })();"
+    },
+    {
+      "type": "executeJavascript",
+      "script": "(async () => { const el = [...document.querySelectorAll('*')].find(e => { const t = e.textContent.trim().toLowerCase(); return t.length < 30 && t === 'specs'; }); if (!el) return; const link = el.closest('a'); if (link && link.href) { window.location.href = link.href; } else { let node = el; for (let i = 0; i < 5 && node; i++) { try { node.click(); } catch (e) {} node = node.parentElement; } } })();"
+    },
+    {
+      "type": "wait",
+      "milliseconds": 3000
+    },
+    {
+      "type": "screenshot",
+      "fullPage": true
+    }
+  ],
+  "formats": [
+    "markdown"
+  ],
+  "timeout": 60000,
+  "waitFor": 1000,
+  "blockAds": true,
+  "onlyMainContent": false
+}

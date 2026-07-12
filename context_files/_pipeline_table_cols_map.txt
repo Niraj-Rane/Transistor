@@ -1,0 +1,417 @@
+=== pipeline.pre_extraction_validation ===
+  validation_id           SERIAL          PRIMARY KEY,
+  canonical_url_id        INTEGER         NOT NULL
+  REFERENCES pipeline.url_registry(url_id) ON DELETE CASCADE,
+  total_urls_registered   INTEGER         NOT NULL DEFAULT 0,
+  urls_scraped_success    INTEGER         NOT NULL DEFAULT 0,
+  urls_not_attempted      INTEGER         NOT NULL DEFAULT 0,
+  unscraped_url_ids       JSONB           NOT NULL DEFAULT '[]',
+  official_url_scraped    BOOLEAN,
+  gsmarena_scraped        BOOLEAN,
+  youtube_search_done     BOOLEAN         NOT NULL DEFAULT FALSE,
+  transcript_available    BOOLEAN         NOT NULL DEFAULT FALSE,
+  can_proceed             BOOLEAN         NOT NULL DEFAULT FALSE,
+  blocking_reasons        JSONB           NOT NULL DEFAULT '[]',
+  warnings                JSONB           NOT NULL DEFAULT '[]',
+  validated_at            TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  validated_by            TEXT            NOT NULL,
+  validated_by IN ('admin_manual', 'scheduled_check')
+  ),
+  total_urls_registered >= 0
+  AND urls_scraped_success >= 0
+  AND urls_not_attempted >= 0
+  )
+=== pipeline.spec_extraction_runs ===
+  extraction_run_id         SERIAL          PRIMARY KEY,
+  url_registry_id           INTEGER         NOT NULL
+  REFERENCES pipeline.url_registry(url_id) ON DELETE CASCADE,
+  raw_source_ids            JSONB           NOT NULL DEFAULT '[]',
+  raw_transcript_id         INTEGER
+  REFERENCES pipeline.youtube_raw_transcript_data(raw_transcript_id)
+  ON DELETE SET NULL,
+  model_used                TEXT            NOT NULL,
+  extraction_schema_version TEXT            NOT NULL DEFAULT 'v1',
+  status                    TEXT            NOT NULL DEFAULT 'running',
+  input_token_count         INTEGER,
+  output_token_count        INTEGER,
+  error_message             TEXT,
+  started_at                TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  finished_at               TIMESTAMPTZ,
+  status IN ('running', 'completed', 'failed')
+  ),
+  input_token_count IS NULL OR input_token_count >= 0
+  )
+=== pipeline.spec_extraction_output ===
+  output_id               SERIAL          PRIMARY KEY,
+  extraction_run_id       INTEGER         NOT NULL UNIQUE
+  REFERENCES pipeline.spec_extraction_runs(extraction_run_id) ON DELETE CASCADE,
+  url_registry_id         INTEGER         NOT NULL
+  REFERENCES pipeline.url_registry(url_id) ON DELETE CASCADE,
+  partial_json            JSONB           NOT NULL,
+  evidence_json           JSONB           NOT NULL DEFAULT '{}',
+  null_field_count        INTEGER         NOT NULL DEFAULT 0,
+  filled_field_count      INTEGER         NOT NULL DEFAULT 0,
+  created_at              TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  null_field_count >= 0 AND filled_field_count >= 0
+  )
+=== pipeline.normalization_runs ===
+  normalization_run_id    SERIAL          PRIMARY KEY,
+  output_id               INTEGER         NOT NULL UNIQUE
+  REFERENCES pipeline.spec_extraction_output(output_id) ON DELETE CASCADE,
+  url_registry_id         INTEGER         NOT NULL
+  REFERENCES pipeline.url_registry(url_id) ON DELETE CASCADE,
+  status                  TEXT            NOT NULL DEFAULT 'running',
+  issues_found            JSONB           NOT NULL DEFAULT '[]',
+  issue_count             INTEGER         NOT NULL DEFAULT 0,
+  started_at              TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  finished_at             TIMESTAMPTZ,
+  error_message           TEXT,
+  status IN ('running', 'completed', 'failed')
+  )
+=== pipeline.normalized_spec_json ===
+  normalized_id           SERIAL          PRIMARY KEY,
+  normalization_run_id    INTEGER         NOT NULL UNIQUE
+  REFERENCES pipeline.normalization_runs(normalization_run_id) ON DELETE CASCADE,
+  url_registry_id         INTEGER         NOT NULL
+  REFERENCES pipeline.url_registry(url_id) ON DELETE CASCADE,
+  normalized_json         JSONB           NOT NULL,
+  remaining_null_count    INTEGER         NOT NULL DEFAULT 0,
+  ready_for_enrichment    BOOLEAN         NOT NULL DEFAULT FALSE,
+  ready_for_commit        BOOLEAN         NOT NULL DEFAULT FALSE,
+  created_at              TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  updated_at              TIMESTAMPTZ     NOT NULL DEFAULT NOW()
+=== pipeline.lookup_value_staging ===
+  staging_id              SERIAL          PRIMARY KEY,
+  url_registry_id         INTEGER         NOT NULL
+  REFERENCES pipeline.url_registry(url_id) ON DELETE CASCADE,
+  source_stage            TEXT            NOT NULL,
+  target_lookup_table     TEXT            NOT NULL,
+  field_path              TEXT            NOT NULL,
+  extracted_value         TEXT            NOT NULL,
+  status                  TEXT            NOT NULL DEFAULT 'pending_review',
+  resolution              TEXT,
+  resolved_lookup_id      INTEGER,
+  resolution_note         TEXT,
+  reviewed_by             TEXT,
+  reviewed_at             TIMESTAMPTZ,
+  created_at              TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  status IN ('pending_review', 'inserted_new', 'mapped_to_existing', 'rejected')
+  ),
+  source_stage IN ('spec_extraction', 'normalization', 'enrichment')
+  )
+=== pipeline.missing_fields_log ===
+  missing_field_id        SERIAL          PRIMARY KEY,
+  normalized_id           INTEGER         NOT NULL
+  REFERENCES pipeline.normalized_spec_json(normalized_id) ON DELETE CASCADE,
+  url_registry_id         INTEGER         NOT NULL
+  REFERENCES pipeline.url_registry(url_id) ON DELETE CASCADE,
+  field_path              TEXT            NOT NULL,
+  missing_type            TEXT            NOT NULL DEFAULT 'type_a',
+  priority                TEXT            NOT NULL DEFAULT 'medium',
+  preferred_site_hint     TEXT,
+  query_template_override TEXT,
+  enrichment_attempted    BOOLEAN         NOT NULL DEFAULT FALSE,
+  enrichment_succeeded    BOOLEAN,
+  created_at              TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  priority IN ('high', 'medium', 'low', 'skip')
+  )
+=== pipeline.type_b_gap_candidates ===
+  gap_candidate_id        SERIAL          PRIMARY KEY,
+  missing_field_id        INTEGER         NOT NULL
+  REFERENCES pipeline.missing_fields_log(missing_field_id) ON DELETE CASCADE,
+  url_registry_id         INTEGER         NOT NULL
+  REFERENCES pipeline.url_registry(url_id) ON DELETE CASCADE,
+  candidate_value         TEXT            NOT NULL,
+  lookup_table            TEXT            NOT NULL,
+  lookup_row_id           INTEGER,
+  inclusion_reason        TEXT,
+  is_filtered_out         BOOLEAN         NOT NULL DEFAULT FALSE,
+  filter_reason           TEXT,
+  search_outcome          TEXT            NOT NULL DEFAULT 'pending',
+  created_at              TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  search_outcome IN (
+  'pending', 'confirmed_present',
+  'confirmed_absent', 'inconclusive'
+  )
+  )
+=== pipeline.enrichment_runs ===
+  enrichment_run_id       SERIAL          PRIMARY KEY,
+  normalized_id           INTEGER         NOT NULL
+  REFERENCES pipeline.normalized_spec_json(normalized_id) ON DELETE CASCADE,
+  url_registry_id         INTEGER         NOT NULL
+  REFERENCES pipeline.url_registry(url_id) ON DELETE CASCADE,
+  search_provider         TEXT            NOT NULL DEFAULT 'gemini_grounding',
+  fields_targeted         INTEGER         NOT NULL DEFAULT 0,
+  fields_resolved         INTEGER         NOT NULL DEFAULT 0,
+  total_api_cost_inr      DECIMAL(10,2)   NOT NULL DEFAULT 0.00,
+  status                  TEXT            NOT NULL DEFAULT 'running',
+  started_at              TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  finished_at             TIMESTAMPTZ,
+  error_message           TEXT,
+  search_provider IN ('gemini_grounding', 'brave', 'serp')
+  ),
+  status IN ('running', 'completed', 'partially_completed', 'failed')
+  )
+=== pipeline.enrichment_search_queries ===
+  query_id                SERIAL          PRIMARY KEY,
+  enrichment_run_id       INTEGER         NOT NULL
+  REFERENCES pipeline.enrichment_runs(enrichment_run_id) ON DELETE CASCADE,
+  missing_field_id        INTEGER         NOT NULL
+  REFERENCES pipeline.missing_fields_log(missing_field_id) ON DELETE CASCADE,
+  query_text              TEXT            NOT NULL,
+  query_template_used     TEXT,
+  type_b_candidates_queried JSONB         NOT NULL DEFAULT '[]',
+  http_status             SMALLINT,
+  grounding_used          BOOLEAN         NOT NULL DEFAULT TRUE,
+  api_cost_inr            DECIMAL(10,2)   NOT NULL DEFAULT 0.00,
+  queried_at              TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  error_message           TEXT
+=== pipeline.enrichment_field_candidates ===
+  candidate_id            SERIAL          PRIMARY KEY,
+  query_id                INTEGER         NOT NULL
+  REFERENCES pipeline.enrichment_search_queries(query_id) ON DELETE CASCADE,
+  missing_field_id        INTEGER         NOT NULL
+  REFERENCES pipeline.missing_fields_log(missing_field_id) ON DELETE CASCADE,
+  enrichment_run_id       INTEGER         NOT NULL
+  REFERENCES pipeline.enrichment_runs(enrichment_run_id) ON DELETE CASCADE,
+  field_path              TEXT            NOT NULL,
+  extracted_value         JSONB           NOT NULL,
+  raw_confidence          DECIMAL(3,2)    NOT NULL,
+  confidence              DECIMAL(3,2)    NOT NULL,
+  evidence_text           TEXT,
+  source_url              TEXT,
+  source_domain           TEXT,
+  source_tier             TEXT            NOT NULL DEFAULT 'unknown',
+  is_selected             BOOLEAN         NOT NULL DEFAULT FALSE,
+  created_at              TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  source_tier IN (
+  'oem_official', 'trusted_aggregator',
+  'tech_media', 'forum', 'unknown'
+  )
+  )
+=== pipeline.merge_conflict_log ===
+  conflict_id             SERIAL          PRIMARY KEY,
+  url_registry_id         INTEGER         NOT NULL
+  REFERENCES pipeline.url_registry(url_id) ON DELETE CASCADE,
+  normalized_id           INTEGER         NOT NULL
+  REFERENCES pipeline.normalized_spec_json(normalized_id) ON DELETE CASCADE,
+  field_path              TEXT            NOT NULL,
+  run_a_value             JSONB,
+  enrichment_value        JSONB,
+  enrichment_candidate_id INTEGER
+  REFERENCES pipeline.enrichment_field_candidates(candidate_id) ON DELETE SET NULL,
+  resolution              TEXT            NOT NULL DEFAULT 'pending',
+  resolved_by             TEXT,
+  human_chosen_value      JSONB,
+  resolution_note         TEXT,
+  resolved_at             TIMESTAMPTZ,
+  created_at              TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  resolution IN (
+  'pending', 'kept_run_a', 'kept_enrichment',
+  'human_override', 'flagged'
+  )
+  ),
+  resolved_by IS NULL OR
+  resolved_by IN (
+  'auto_source_priority', 'auto_confidence', 'human'
+  )
+=== pipeline.pre_ui_validation_runs ===
+  pre_ui_val_id           SERIAL          PRIMARY KEY,
+  url_registry_id         INTEGER         NOT NULL
+  REFERENCES pipeline.url_registry(url_id) ON DELETE CASCADE,
+  normalized_id           INTEGER         NOT NULL
+  REFERENCES pipeline.normalized_spec_json(normalized_id) ON DELETE CASCADE,
+  status                  TEXT            NOT NULL DEFAULT 'pending',
+  errors                  JSONB           NOT NULL DEFAULT '[]',
+  error_count             INTEGER         NOT NULL DEFAULT 0,
+  warnings                JSONB           NOT NULL DEFAULT '[]',
+  warning_count           INTEGER         NOT NULL DEFAULT 0,
+  validated_at            TIMESTAMPTZ,
+  created_at              TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  status IN ('pending', 'passed', 'failed')
+  ),
+  error_count >= 0 AND warning_count >= 0
+  )
+=== pipeline.final_merged_json ===
+  final_id                    SERIAL          PRIMARY KEY,
+  url_registry_id             INTEGER         NOT NULL UNIQUE
+  REFERENCES pipeline.url_registry(url_id) ON DELETE CASCADE,
+  normalized_id               INTEGER         NOT NULL
+  REFERENCES pipeline.normalized_spec_json(normalized_id) ON DELETE RESTRICT,
+  enrichment_run_id           INTEGER
+  REFERENCES pipeline.enrichment_runs(enrichment_run_id) ON DELETE SET NULL,
+  final_json                  JSONB           NOT NULL,
+  fields_remaining_null       INTEGER         NOT NULL DEFAULT 0,
+  has_unresolved_conflicts    BOOLEAN         NOT NULL DEFAULT FALSE,
+  pending_staging_values      INTEGER         NOT NULL DEFAULT 0,
+  spec_human_approved         BOOLEAN         NOT NULL DEFAULT FALSE,
+  experience_human_approved   BOOLEAN         NOT NULL DEFAULT FALSE,
+  experience_entries_reviewed BOOLEAN         NOT NULL DEFAULT FALSE,
+  ready_for_commit            BOOLEAN         NOT NULL DEFAULT FALSE,
+  spec_approved_by            TEXT,
+  spec_approved_at            TIMESTAMPTZ,
+  experience_approved_by      TEXT,
+  experience_approved_at      TIMESTAMPTZ,
+  created_at                  TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  updated_at                  TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+=== pipeline.admin_review_sessions ===
+  session_id              SERIAL          PRIMARY KEY,
+  final_id                INTEGER         NOT NULL
+  REFERENCES pipeline.final_merged_json(final_id) ON DELETE CASCADE,
+  url_registry_id         INTEGER         NOT NULL
+  REFERENCES pipeline.url_registry(url_id) ON DELETE CASCADE,
+  admin_user              TEXT            NOT NULL,
+  initial_view            TEXT            NOT NULL DEFAULT 'ui_view',
+  session_outcome         TEXT,
+  opened_at               TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  closed_at               TIMESTAMPTZ,
+  initial_view IN ('ui_view', 'json_view')
+  ),
+  session_outcome IS NULL OR
+  session_outcome IN ('approved', 'rejected', 'deferred', 'partial_edit')
+  )
+=== pipeline.admin_field_overrides ===
+  override_id             SERIAL          PRIMARY KEY,
+  session_id              INTEGER         NOT NULL
+  REFERENCES pipeline.admin_review_sessions(session_id) ON DELETE CASCADE,
+  final_id                INTEGER         NOT NULL
+  REFERENCES pipeline.final_merged_json(final_id) ON DELETE CASCADE,
+  url_registry_id         INTEGER         NOT NULL
+  REFERENCES pipeline.url_registry(url_id) ON DELETE CASCADE,
+  field_path              TEXT            NOT NULL,
+  previous_value          JSONB,
+  new_value               JSONB           NOT NULL,
+  override_reason         TEXT,
+  resolves_conflict_id    INTEGER
+  REFERENCES pipeline.merge_conflict_log(conflict_id) ON DELETE SET NULL,
+  created_at              TIMESTAMPTZ     NOT NULL DEFAULT NOW()
+=== pipeline.lookup_experience_categories ===
+  category_id     SERIAL          PRIMARY KEY,
+  category_name   VARCHAR(50)     NOT NULL UNIQUE,
+  description     TEXT,
+  created_at      TIMESTAMPTZ     DEFAULT NOW() NOT NULL,
+  updated_at      TIMESTAMPTZ     DEFAULT NOW() NOT NULL
+=== pipeline.experience_extraction_runs ===
+  exp_run_id                SERIAL          PRIMARY KEY,
+  raw_transcript_id         INTEGER         NOT NULL
+  REFERENCES pipeline.youtube_raw_transcript_data(raw_transcript_id) ON DELETE CASCADE,
+  url_registry_id           INTEGER         NOT NULL
+  REFERENCES pipeline.url_registry(url_id) ON DELETE CASCADE,
+  model_used                TEXT            NOT NULL,
+  extraction_schema_version TEXT            NOT NULL DEFAULT 'v1',
+  status                    TEXT            NOT NULL DEFAULT 'running',
+  experiences_extracted     INTEGER         NOT NULL DEFAULT 0,
+  input_token_count         INTEGER,
+  output_token_count        INTEGER,
+  started_at                TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  finished_at               TIMESTAMPTZ,
+  error_message             TEXT,
+  status IN ('running', 'completed', 'failed')
+  )
+=== pipeline.phone_experiences ===
+  experience_id       SERIAL          PRIMARY KEY,
+  exp_run_id          INTEGER         NOT NULL
+  REFERENCES pipeline.experience_extraction_runs(exp_run_id) ON DELETE CASCADE,
+  raw_transcript_id   INTEGER         NOT NULL
+  REFERENCES pipeline.youtube_raw_transcript_data(raw_transcript_id) ON DELETE CASCADE,
+  url_registry_id     INTEGER         NOT NULL
+  REFERENCES pipeline.url_registry(url_id) ON DELETE CASCADE,
+  category_id         INTEGER         NOT NULL
+  REFERENCES pipeline.lookup_experience_categories(category_id) ON DELETE RESTRICT,
+  experience_text     TEXT            NOT NULL,
+  sentiment           VARCHAR(10)     NOT NULL,
+  evidence_quote      TEXT,
+  confidence          DECIMAL(3,2)    NOT NULL,
+  is_suppressed       BOOLEAN         NOT NULL DEFAULT FALSE,
+  is_verified         BOOLEAN         NOT NULL DEFAULT FALSE,
+  admin_edited        BOOLEAN         NOT NULL DEFAULT FALSE,
+  created_at          TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  updated_at          TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  sentiment IN ('Positive', 'Negative', 'Neutral', 'Mixed')
+  ),
+=== pipeline.admin_experience_overrides ===
+  exp_override_id         SERIAL          PRIMARY KEY,
+  session_id              INTEGER         NOT NULL
+  REFERENCES pipeline.admin_review_sessions(session_id) ON DELETE CASCADE,
+  experience_id           INTEGER         NOT NULL
+  REFERENCES pipeline.phone_experiences(experience_id) ON DELETE CASCADE,
+  url_registry_id         INTEGER         NOT NULL
+  REFERENCES pipeline.url_registry(url_id) ON DELETE CASCADE,
+  field_edited            TEXT            NOT NULL,
+  previous_value          TEXT,
+  new_value               TEXT            NOT NULL,
+  override_reason         TEXT,
+  created_at              TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  field_edited IN ('experience_text', 'sentiment')
+  )
+=== pipeline.db_commit_runs ===
+  commit_run_id           SERIAL          PRIMARY KEY,
+  final_id                INTEGER         NOT NULL
+  REFERENCES pipeline.final_merged_json(final_id) ON DELETE RESTRICT,
+  url_registry_id         INTEGER         NOT NULL
+  REFERENCES pipeline.url_registry(url_id) ON DELETE CASCADE,
+  session_id              INTEGER
+  REFERENCES pipeline.admin_review_sessions(session_id) ON DELETE SET NULL,
+  model_id                INTEGER,
+  status                  TEXT            NOT NULL DEFAULT 'running',
+  tables_written          JSONB           NOT NULL DEFAULT '[]',
+  rows_inserted           INTEGER         NOT NULL DEFAULT 0,
+  rows_updated            INTEGER         NOT NULL DEFAULT 0,
+  unresolved_fields       JSONB           NOT NULL DEFAULT '[]',
+  started_at              TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  finished_at             TIMESTAMPTZ,
+  error_message           TEXT,
+  status IN ('running', 'completed', 'failed', 'rolled_back')
+  )
+=== pipeline.commit_validation_runs ===
+  commit_val_id           SERIAL          PRIMARY KEY,
+  final_id                INTEGER         NOT NULL
+  REFERENCES pipeline.final_merged_json(final_id) ON DELETE CASCADE,
+  url_registry_id         INTEGER         NOT NULL
+  REFERENCES pipeline.url_registry(url_id) ON DELETE CASCADE,
+  status                  TEXT            NOT NULL DEFAULT 'pending',
+  errors                  JSONB           NOT NULL DEFAULT '[]',
+  error_count             INTEGER         NOT NULL DEFAULT 0,
+  validated_at            TIMESTAMPTZ,
+  created_at              TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  status IN ('pending', 'passed', 'failed')
+  ),
+=== pipeline.lookup_inference_rules ===
+  rule_id             SERIAL          PRIMARY KEY,
+  rule_name           TEXT            NOT NULL UNIQUE,
+  category_id         INTEGER         NOT NULL
+  REFERENCES pipeline.lookup_experience_categories(category_id) ON DELETE RESTRICT,
+  input_field_paths   JSONB           NOT NULL,
+  condition_logic     TEXT            NOT NULL,
+  positive_template   TEXT            NOT NULL,
+  negative_template   TEXT            NOT NULL,
+  neutral_template    TEXT,
+  sentiment_positive  VARCHAR(10)     NOT NULL DEFAULT 'Positive',
+  sentiment_negative  VARCHAR(10)     NOT NULL DEFAULT 'Negative',
+  sentiment_neutral   VARCHAR(10)     NOT NULL DEFAULT 'Neutral',
+  thresholds          JSONB,
+  confidence_score    DECIMAL(3,2)    NOT NULL DEFAULT 0.90,
+  is_active           BOOLEAN         NOT NULL DEFAULT TRUE,
+  created_at          TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  updated_at          TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  sentiment_positive IN ('Positive', 'Negative', 'Neutral', 'Mixed')
+  ),
+  sentiment_negative IN ('Positive', 'Negative', 'Neutral', 'Mixed')
+  )
+=== pipeline.phone_spec_inferences ===
+  inference_id         SERIAL          PRIMARY KEY,
+  url_registry_id      INTEGER         NOT NULL
+  REFERENCES pipeline.url_registry(url_id) ON DELETE CASCADE,
+  model_id             INTEGER         NOT NULL,
+  rule_id              INTEGER         NOT NULL
+  REFERENCES pipeline.lookup_inference_rules(rule_id) ON DELETE RESTRICT,
+  category_id          INTEGER         NOT NULL
+  REFERENCES pipeline.lookup_experience_categories(category_id) ON DELETE RESTRICT,
+  inference_text       TEXT            NOT NULL,
+  sentiment            VARCHAR(10)     NOT NULL,
+  input_field_snapshot JSONB           NOT NULL,
+  confidence           DECIMAL(3,2)    NOT NULL,
+  is_suppressed        BOOLEAN         NOT NULL DEFAULT FALSE,
+  generated_at         TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+  sentiment IN ('Positive', 'Negative', 'Neutral', 'Mixed')
+  ),

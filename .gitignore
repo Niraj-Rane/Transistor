@@ -1,0 +1,111 @@
+# ╔══════════════════════════════════════════════════════════════════════════════╗
+# ║                              SECRETS                                        ║
+# ╚══════════════════════════════════════════════════════════════════════════════╝
+**/.env
+**/.env.local
+**/.env.*.local
+**/*.pem
+
+
+# ╔══════════════════════════════════════════════════════════════════════════════╗
+# ║                           BACKEND (Python)                                  ║
+# ╚══════════════════════════════════════════════════════════════════════════════╝
+
+# Virtual environments
+**/venv/
+**/.venv/
+**/env/
+**/ENV/
+
+# Bytecode
+**/__pycache__/
+**/*.py[cod]
+**/*$py.class
+
+# Package build artifacts
+**/*.egg-info/
+**/dist/
+**/build/
+
+# Testing & linting caches
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.coverage
+**/htmlcov/
+
+
+# ╔══════════════════════════════════════════════════════════════════════════════╗
+# ║                          FRONTEND (Node / Next.js)                          ║
+# ╚══════════════════════════════════════════════════════════════════════════════╝
+
+# Dependencies
+**/node_modules/
+**/.pnp
+**/.pnp.js
+**/.yarn/install-state.gz
+
+# Next.js build output
+**/.next/
+**/out/
+
+# TypeScript
+**/*.tsbuildinfo
+**/next-env.d.ts
+
+# Testing
+**/coverage/
+
+# Vercel
+**/.vercel
+
+# Debug logs
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+
+
+# ╔══════════════════════════════════════════════════════════════════════════════╗
+# ║                               SHARED                                        ║
+# ╚══════════════════════════════════════════════════════════════════════════════╝
+
+# IDEs
+**/.vscode/
+**/.idea/
+**/.cursor/
+**/.cursorignore
+**/.cursorindexingignore
+**/.claude/
+
+# OS
+**/.DS_Store
+**/Thumbs.db
+**/desktop.ini
+
+# Logs
+**/*.log
+**/logs/
+
+# Local convenience scripts
+**/start_backend.bat
+**/start_backend.ps1
+**/stop_backend.bat
+**/stop_backend.ps1
+**/start_frontend.bat
+**/start_frontend.ps1
+**/stop_frontend.bat
+**/stop_frontend.ps1
+
+# Misc
+**/cookies.txt
+**/*.txt
+!context_files/**
+**/client_secret_1042554596063-gadjgktqr4clmn33atkkmbiuia6puh5r.apps.googleusercontent.com.json
+
+
+# ╔══════════════════════════════════════════════════════════════════════════════╗
+# ║                            PROJECT-SPECIFIC                                 ║
+# ╚══════════════════════════════════════════════════════════════════════════════╝
+
+# URL registry test outputs — not source data
+URL_registry/final_tests/

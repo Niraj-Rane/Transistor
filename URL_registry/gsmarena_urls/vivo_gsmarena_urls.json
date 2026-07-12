@@ -1,0 +1,658 @@
+[
+  {
+    "model_name": "X Fold3 Pro 5G",
+    "url": "https://www.gsmarena.com/vivo_x_fold3_pro-12899.php"
+  },
+  {
+    "model_name": "X Fold5 5G",
+    "url": "https://www.gsmarena.com/vivo_x_fold5_5g-13858.php"
+  },
+  {
+    "model_name": "X21 4G",
+    "url": "https://www.gsmarena.com/vivo_x21-9124.php"
+  },
+  {
+    "model_name": "X50 4G",
+    "url": "https://www.gsmarena.com/vivo_x50-10356.php"
+  },
+  {
+    "model_name": "X50 Pro 5G",
+    "url": "https://www.gsmarena.com/vivo_x50_pro-10260.php"
+  },
+  {
+    "model_name": "X60 5G",
+    "url": "https://www.gsmarena.com/vivo_x60-10796.php"
+  },
+  {
+    "model_name": "X60 Pro 5G",
+    "url": "https://www.gsmarena.com/vivo_x60_pro-10797.php"
+  },
+  {
+    "model_name": "X60 Pro+ 5G",
+    "url": "https://www.gsmarena.com/vivo_x60_pro+-10696.php"
+  },
+  {
+    "model_name": "X70 Pro 5G",
+    "url": "https://www.gsmarena.com/vivo_x70_pro-11085.php"
+  },
+  {
+    "model_name": "X70 Pro+ 5G",
+    "url": "https://www.gsmarena.com/vivo_x70_pro+-10833.php"
+  },
+  {
+    "model_name": "X80 5G",
+    "url": "https://www.gsmarena.com/vivo_x80-11492.php"
+  },
+  {
+    "model_name": "X80 Pro 5G",
+    "url": "https://www.gsmarena.com/vivo_x80_pro-11407.php"
+  },
+  {
+    "model_name": "X90 5G",
+    "url": "https://www.gsmarena.com/vivo_x90-11990.php"
+  },
+  {
+    "model_name": "X90 Pro 5G",
+    "url": "https://www.gsmarena.com/vivo_x90_pro-11989.php"
+  },
+  {
+    "model_name": "X100 5G",
+    "url": "https://www.gsmarena.com/vivo_x100-12695.php"
+  },
+  {
+    "model_name": "X100 Pro 5G",
+    "url": "https://www.gsmarena.com/vivo_x100_pro-12694.php"
+  },
+  {
+    "model_name": "X200 5G",
+    "url": "https://www.gsmarena.com/vivo_x200-13433.php"
+  },
+  {
+    "model_name": "X200 FE 5G",
+    "url": "https://www.gsmarena.com/vivo_x200_fe_5g-13847.php"
+  },
+  {
+    "model_name": "X200 Pro 5G",
+    "url": "https://www.gsmarena.com/vivo_x200_pro-13410.php"
+  },
+  {
+    "model_name": "X200T 5G",
+    "url": "https://www.gsmarena.com/vivo_x200t_5g-14366.php"
+  },
+  {
+    "model_name": "X300 5G",
+    "url": "https://www.gsmarena.com/vivo_x300_5g-14224.php"
+  },
+  {
+    "model_name": "X300 Pro 5G",
+    "url": "https://www.gsmarena.com/vivo_x300_pro_5g-14225.php"
+  },
+  {
+    "model_name": "V3 4G",
+    "url": "https://www.gsmarena.com/vivo_v3-8023.php"
+  },
+  {
+    "model_name": "V5 4G",
+    "url": "https://www.gsmarena.com/vivo_v5-8430.php"
+  },
+  {
+    "model_name": "V5 Plus 4G",
+    "url": "https://www.gsmarena.com/vivo_v5_plus-8528.php"
+  },
+  {
+    "model_name": "V5s 4G",
+    "url": "https://www.gsmarena.com/vivo_v5s-8664.php"
+  },
+  {
+    "model_name": "V7 4G",
+    "url": "https://www.gsmarena.com/vivo_v7-8937.php"
+  },
+  {
+    "model_name": "V7+ 4G",
+    "url": "https://www.gsmarena.com/vivo_v7+-8853.php"
+  },
+  {
+    "model_name": "V9 Pro 4G",
+    "url": "https://www.gsmarena.com/vivo_v9-9117.php"
+  },
+  {
+    "model_name": "V9 Youth 4G",
+    "url": "https://www.gsmarena.com/vivo_v9_youth-9167.php"
+  },
+  {
+    "model_name": "V11 Pro 4G",
+    "url": "https://www.gsmarena.com/vivo_v11_(v11_pro)-9298.php"
+  },
+  {
+    "model_name": "V15 4G",
+    "url": "https://www.gsmarena.com/vivo_v15-9614.php"
+  },
+  {
+    "model_name": "V15 Pro 4G",
+    "url": "https://www.gsmarena.com/vivo_v15_pro-9553.php"
+  },
+  {
+    "model_name": "V17 4G",
+    "url": "https://www.gsmarena.com/vivo_v17-9982.php"
+  },
+  {
+    "model_name": "V17 Pro 4G",
+    "url": "https://www.gsmarena.com/vivo_v17_pro-9849.php"
+  },
+  {
+    "model_name": "V19 4G",
+    "url": "https://www.gsmarena.com/vivo_v19-10134.php"
+  },
+  {
+    "model_name": "V20 4G",
+    "url": "https://www.gsmarena.com/vivo_v20-10435.php"
+  },
+  {
+    "model_name": "V20 Pro 5G",
+    "url": "https://www.gsmarena.com/vivo_v20_pro-10462.php"
+  },
+  {
+    "model_name": "V20 SE 4G",
+    "url": "https://www.gsmarena.com/vivo_v20_se-10467.php"
+  },
+  {
+    "model_name": "V21 5G",
+    "url": "https://www.gsmarena.com/vivo_v21_5g-10879.php"
+  },
+  {
+    "model_name": "V21e 5G",
+    "url": "https://www.gsmarena.com/vivo_v21e_5g-10968.php"
+  },
+  {
+    "model_name": "V23 5G",
+    "url": "https://www.gsmarena.com/vivo_v23_5g-11308.php"
+  },
+  {
+    "model_name": "V23 Pro 5G",
+    "url": "https://www.gsmarena.com/vivo_v23_pro-11286.php"
+  },
+  {
+    "model_name": "V23e 5G",
+    "url": "https://www.gsmarena.com/vivo_v23e_5g-11232.php"
+  },
+  {
+    "model_name": "V25 5G",
+    "url": "https://www.gsmarena.com/vivo_v25-11772.php"
+  },
+  {
+    "model_name": "V25 Pro 5G",
+    "url": "https://www.gsmarena.com/vivo_v25_pro-11771.php"
+  },
+  {
+    "model_name": "V27 5G",
+    "url": "https://www.gsmarena.com/vivo_v27-12119.php"
+  },
+  {
+    "model_name": "V27 Pro 5G",
+    "url": "https://www.gsmarena.com/vivo_v27_pro-12117.php"
+  },
+  {
+    "model_name": "V29 5G",
+    "url": "https://www.gsmarena.com/vivo_v29-12461.php"
+  },
+  {
+    "model_name": "V29 Pro 5G",
+    "url": "https://www.gsmarena.com/vivo_v29_pro-12608.php"
+  },
+  {
+    "model_name": "V29e 5G",
+    "url": "https://www.gsmarena.com/vivo_v29e_(india)-12483.php"
+  },
+  {
+    "model_name": "V30 5G",
+    "url": "https://www.gsmarena.com/vivo_v30-12818.php"
+  },
+  {
+    "model_name": "V30 Pro 5G",
+    "url": "https://www.gsmarena.com/vivo_v30_pro-12829.php"
+  },
+  {
+    "model_name": "V30e 5G",
+    "url": "https://www.gsmarena.com/vivo_v30e-12971.php"
+  },
+  {
+    "model_name": "V40 5G",
+    "url": "https://www.gsmarena.com/vivo_v40-13121.php"
+  },
+  {
+    "model_name": "V40 Pro 5G",
+    "url": "https://www.gsmarena.com/vivo_v40_pro-13239.php"
+  },
+  {
+    "model_name": "V40e 5G",
+    "url": "https://www.gsmarena.com/vivo_v40e-13339.php"
+  },
+  {
+    "model_name": "V50 5G",
+    "url": "https://www.gsmarena.com/vivo_v50-13656.php"
+  },
+  {
+    "model_name": "V50e 5G",
+    "url": "https://www.gsmarena.com/vivo_v50e_5g-13768.php"
+  },
+  {
+    "model_name": "V60 5G",
+    "url": "https://www.gsmarena.com/vivo_v60_5g-14021.php"
+  },
+  {
+    "model_name": "V60e 5G",
+    "url": "https://www.gsmarena.com/vivo_v60e_5g-14194.php"
+  },
+  {
+    "model_name": "V70 5G",
+    "url": "https://www.gsmarena.com/vivo_v70_5g-14505.php"
+  },
+  {
+    "model_name": "V70 Elite 5G",
+    "url": "https://www.gsmarena.com/vivo_v70_elite_5g-14446.php"
+  },
+  {
+    "model_name": "Y01 4G",
+    "url": "https://www.gsmarena.com/vivo_y01-11413.php"
+  },
+  {
+    "model_name": "Y1s 4G",
+    "url": "https://www.gsmarena.com/vivo_y1s-10721.php"
+  },
+  {
+    "model_name": "Y02 4G",
+    "url": "https://www.gsmarena.com/vivo_y02-12003.php"
+  },
+  {
+    "model_name": "Y02t 4G",
+    "url": "https://www.gsmarena.com/vivo_y02t-12429.php"
+  },
+  {
+    "model_name": "Y3s 4G",
+    "url": "https://www.gsmarena.com/vivo_y3s-10544.php"
+  },
+  {
+    "model_name": "Y11 4G",
+    "url": "https://www.gsmarena.com/vivo_y11_(2019)-9925.php"
+  },
+  {
+    "model_name": "Y12 4G",
+    "url": "https://www.gsmarena.com/vivo_y12-9729.php"
+  },
+  {
+    "model_name": "Y12s 4G",
+    "url": "https://www.gsmarena.com/vivo_y12s-10602.php"
+  },
+  {
+    "model_name": "Y15 4G",
+    "url": "https://www.gsmarena.com/vivo_y15-9719.php"
+  },
+  {
+    "model_name": "Y15s 4G",
+    "url": "https://www.gsmarena.com/vivo_y15s-11205.php"
+  },
+  {
+    "model_name": "Y16 4G",
+    "url": "https://www.gsmarena.com/vivo_y16-11874.php"
+  },
+  {
+    "model_name": "Y17 4G",
+    "url": "https://www.gsmarena.com/vivo_y17-9666.php"
+  },
+  {
+    "model_name": "Y17s 4G",
+    "url": "https://www.gsmarena.com/vivo_y17s-12568.php"
+  },
+  {
+    "model_name": "Y18 4G",
+    "url": "https://www.gsmarena.com/vivo_y18_(india)-12977.php"
+  },
+  {
+    "model_name": "Y18e 4G",
+    "url": "https://www.gsmarena.com/vivo_y18e-12978.php"
+  },
+  {
+    "model_name": "Y18i 4G",
+    "url": "https://www.gsmarena.com/vivo_y18i-13280.php"
+  },
+  {
+    "model_name": "Y18t 4G",
+    "url": "https://www.gsmarena.com/vivo_y18t-13492.php"
+  },
+  {
+    "model_name": "Y19 4G",
+    "url": "https://www.gsmarena.com/vivo_y19-9940.php"
+  },
+  {
+    "model_name": "Y19 5G",
+    "url": "https://www.gsmarena.com/vivo_y19_5g-13828.php"
+  },
+  {
+    "model_name": "Y19s 5G",
+    "url": "https://www.gsmarena.com/vivo_y19s_5g-14276.php"
+  },
+  {
+    "model_name": "Y20 4G",
+    "url": "https://www.gsmarena.com/vivo_y20-10394.php"
+  },
+  {
+    "model_name": "Y20A 4G",
+    "url": "https://www.gsmarena.com/vivo_y20a-10659.php"
+  },
+  {
+    "model_name": "Y20G 4G",
+    "url": "https://www.gsmarena.com/vivo_y20g-10691.php"
+  },
+  {
+    "model_name": "Y20i 4G",
+    "url": "https://www.gsmarena.com/vivo_y20i-10395.php"
+  },
+  {
+    "model_name": "Y20T 4G",
+    "url": "https://www.gsmarena.com/vivo_y20t-11150.php"
+  },
+  {
+    "model_name": "Y21 4G",
+    "url": "https://www.gsmarena.com/vivo_y21-11063.php"
+  },
+  {
+    "model_name": "Y21T 4G",
+    "url": "https://www.gsmarena.com/vivo_y21t_(india)-11301.php"
+  },
+  {
+    "model_name": "Y21A 4G",
+    "url": "https://www.gsmarena.com/vivo_y21a-11329.php"
+  },
+  {
+    "model_name": "Y21e 4G",
+    "url": "https://www.gsmarena.com/vivo_y21e-11325.php"
+  },
+  {
+    "model_name": "Y21G 4G",
+    "url": "https://www.gsmarena.com/vivo_y21g-11466.php"
+  },
+  {
+    "model_name": "Y22 4G",
+    "url": "https://www.gsmarena.com/vivo_y22-11852.php"
+  },
+  {
+    "model_name": "Y27 4G",
+    "url": "https://www.gsmarena.com/vivo_y27-12430.php"
+  },
+  {
+    "model_name": "Y28 5G",
+    "url": "https://www.gsmarena.com/vivo_y28-12860.php"
+  },
+  {
+    "model_name": "Y28s 5G",
+    "url": "https://www.gsmarena.com/vivo_y28s-13171.php"
+  },
+  {
+    "model_name": "Y29 5G",
+    "url": "https://www.gsmarena.com/vivo_y29-13587.php"
+  },
+  {
+    "model_name": "Y30 4G",
+    "url": "https://www.gsmarena.com/vivo_y30-10230.php"
+  },
+  {
+    "model_name": "Y31 4G",
+    "url": "https://www.gsmarena.com/vivo_y31-10692.php"
+  },
+  {
+    "model_name": "Y31 5G",
+    "url": "https://www.gsmarena.com/vivo_y31_5g-14143.php"
+  },
+  {
+    "model_name": "Y31 Pro 5G",
+    "url": "https://www.gsmarena.com/vivo_y31_pro_5g-14144.php"
+  },
+  {
+    "model_name": "Y33s 4G",
+    "url": "https://www.gsmarena.com/vivo_y33s-11067.php"
+  },
+  {
+    "model_name": "Y33T 4G",
+    "url": "https://www.gsmarena.com/vivo_y33t-11313.php"
+  },
+  {
+    "model_name": "Y35 4G",
+    "url": "https://www.gsmarena.com/vivo_y35-11770.php"
+  },
+  {
+    "model_name": "Y36 4G",
+    "url": "https://www.gsmarena.com/vivo_y36_(india)-12385.php"
+  },
+  {
+    "model_name": "Y39 5G",
+    "url": "https://www.gsmarena.com/vivo_y39_5g-13763.php"
+  },
+  {
+    "model_name": "Y50 4G",
+    "url": "https://www.gsmarena.com/vivo_y50-10174.php"
+  },
+  {
+    "model_name": "Y51 4G",
+    "url": "https://www.gsmarena.com/vivo_y51_(2020,_december)-10621.php"
+  },
+  {
+    "model_name": "Y51A 4G",
+    "url": "https://www.gsmarena.com/vivo_y51a-10684.php"
+  },
+  {
+    "model_name": "Y53 4G",
+    "url": "https://www.gsmarena.com/vivo_y53-8775.php"
+  },
+  {
+    "model_name": "Y53s 4G",
+    "url": "https://www.gsmarena.com/vivo_y53s_4g-11007.php"
+  },
+  {
+    "model_name": "Y56 5G",
+    "url": "https://www.gsmarena.com/vivo_y56-12125.php"
+  },
+  {
+    "model_name": "Y58 5G",
+    "url": "https://www.gsmarena.com/vivo_y58-13156.php"
+  },
+  {
+    "model_name": "Y66 4G",
+    "url": "https://www.gsmarena.com/vivo_v5_lite_(vivo_1609)-8532.php"
+  },
+  {
+    "model_name": "Y69 4G",
+    "url": "https://www.gsmarena.com/vivo_y69-8831.php"
+  },
+  {
+    "model_name": "Y71 4G",
+    "url": "https://www.gsmarena.com/vivo_y71-9148.php"
+  },
+  {
+    "model_name": "Y72 5G",
+    "url": "https://www.gsmarena.com/vivo_y72_5g_(india)-11012.php"
+  },
+  {
+    "model_name": "Y73 4G",
+    "url": "https://www.gsmarena.com/vivo_y73-11022.php"
+  },
+  {
+    "model_name": "Y75 4G",
+    "url": "https://www.gsmarena.com/vivo_y75-11545.php"
+  },
+  {
+    "model_name": "Y75 5G",
+    "url": "https://www.gsmarena.com/vivo_y75_5g-11338.php"
+  },
+  {
+    "model_name": "Y81 4G",
+    "url": "https://www.gsmarena.com/vivo_y81-9250.php"
+  },
+  {
+    "model_name": "Y81i 4G",
+    "url": "https://www.gsmarena.com/vivo_y81i-9404.php"
+  },
+  {
+    "model_name": "Y83 4G",
+    "url": "https://www.gsmarena.com/vivo_y83-9180.php"
+  },
+  {
+    "model_name": "Y83 Pro 4G",
+    "url": "https://www.gsmarena.com/vivo_y83_pro-9296.php"
+  },
+  {
+    "model_name": "Y90 4G",
+    "url": "https://www.gsmarena.com/vivo_y90-9785.php"
+  },
+  {
+    "model_name": "Y91 (Qualcomm) 4G",
+    "url": "https://www.gsmarena.com/vivo_y91-9480.php"
+  },
+  {
+    "model_name": "Y91 (Mediatek) 4G",
+    "url": "https://www.gsmarena.com/vivo_y91_(mediatek)-9520.php"
+  },
+  {
+    "model_name": "Y91i 4G",
+    "url": "https://www.gsmarena.com/vivo_y91i_(india)-9624.php"
+  },
+  {
+    "model_name": "Y93 4G",
+    "url": "https://www.gsmarena.com/vivo_y93_(mediatek)-9496.php"
+  },
+  {
+    "model_name": "Y95 4G",
+    "url": "https://www.gsmarena.com/vivo_y95-9399.php"
+  },
+  {
+    "model_name": "Y100 5G",
+    "url": "https://www.gsmarena.com/vivo_y100-12121.php"
+  },
+  {
+    "model_name": "Y200 5G",
+    "url": "https://www.gsmarena.com/vivo_y200_(india)-12632.php"
+  },
+  {
+    "model_name": "Y200 Pro 5G",
+    "url": "https://www.gsmarena.com/vivo_y200_pro-13019.php"
+  },
+  {
+    "model_name": "Y200e 5G",
+    "url": "https://www.gsmarena.com/vivo_y200e-12836.php"
+  },
+  {
+    "model_name": "Y300 5G",
+    "url": "https://www.gsmarena.com/vivo_y300-13498.php"
+  },
+  {
+    "model_name": "Y300 Plus 5G",
+    "url": "https://www.gsmarena.com/vivo_y300_plus-13427.php"
+  },
+  {
+    "model_name": "Y400 5G",
+    "url": "https://www.gsmarena.com/vivo_y400_5g-14043.php"
+  },
+  {
+    "model_name": "Y400 Pro 5G",
+    "url": "https://www.gsmarena.com/vivo_y400_pro_5g-13941.php"
+  },
+  {
+    "model_name": "T1 4G",
+    "url": "https://www.gsmarena.com/vivo_t1_(snapdragon_680)-11512.php"
+  },
+  {
+    "model_name": "T1 5G",
+    "url": "https://www.gsmarena.com/vivo_t1_5g-11351.php"
+  },
+  {
+    "model_name": "T1 Pro 5G",
+    "url": "https://www.gsmarena.com/vivo_t1_pro-11511.php"
+  },
+  {
+    "model_name": "T1x 4G",
+    "url": "https://www.gsmarena.com/vivo_t1x_(india)-11704.php"
+  },
+  {
+    "model_name": "T2 5G",
+    "url": "https://www.gsmarena.com/vivo_t2_(india)-12225.php"
+  },
+  {
+    "model_name": "T2 Pro 5G",
+    "url": "https://www.gsmarena.com/vivo_t2_pro-12566.php"
+  },
+  {
+    "model_name": "T2x 5G",
+    "url": "https://www.gsmarena.com/vivo_t2x_(india)-12226.php"
+  },
+  {
+    "model_name": "T3 5G",
+    "url": "https://www.gsmarena.com/vivo_t3-12887.php"
+  },
+  {
+    "model_name": "T3 Lite 5G",
+    "url": "https://www.gsmarena.com/vivo_t3_lite-13177.php"
+  },
+  {
+    "model_name": "T3 Pro 5G",
+    "url": "https://www.gsmarena.com/vivo_t3_pro-13285.php"
+  },
+  {
+    "model_name": "T3 Ultra 5G",
+    "url": "https://www.gsmarena.com/vivo_t3_ultra-13321.php"
+  },
+  {
+    "model_name": "T3x 5G",
+    "url": "https://www.gsmarena.com/vivo_t3x-12938.php"
+  },
+  {
+    "model_name": "T4 5G",
+    "url": "https://www.gsmarena.com/vivo_t4_5g-13781.php"
+  },
+  {
+    "model_name": "T4 Lite 5G",
+    "url": "https://www.gsmarena.com/vivo_t4_lite_5g-13961.php"
+  },
+  {
+    "model_name": "T4 Pro 5G",
+    "url": "https://www.gsmarena.com/vivo_t4_pro_5g-14095.php"
+  },
+  {
+    "model_name": "T4 Ultra 5G",
+    "url": "https://www.gsmarena.com/vivo_t4_ultra_5g-13927.php"
+  },
+  {
+    "model_name": "T4R 5G",
+    "url": "https://www.gsmarena.com/vivo_t4r_5g-14035.php"
+  },
+  {
+    "model_name": "T4x 5G",
+    "url": "https://www.gsmarena.com/vivo_t4x-13707.php"
+  },
+  {
+    "model_name": "NEX 4G",
+    "url": "https://www.gsmarena.com/vivo_nex_s-9227.php"
+  },
+  {
+    "model_name": "S1 4G",
+    "url": "https://www.gsmarena.com/vivo_s1-9766.php"
+  },
+  {
+    "model_name": "S1 Pro 4G",
+    "url": "https://www.gsmarena.com/vivo_s1_pro-9972.php"
+  },
+  {
+    "model_name": "Z1 Pro 4G",
+    "url": "https://www.gsmarena.com/vivo_z1pro-9743.php"
+  },
+  {
+    "model_name": "Z1X 4G",
+    "url": "https://www.gsmarena.com/vivo_z1x-9820.php"
+  },
+  {
+    "model_name": "U10 4G",
+    "url": "https://www.gsmarena.com/vivo_u10-9890.php"
+  },
+  {
+    "model_name": "U20 4G",
+    "url": "https://www.gsmarena.com/vivo_u20-9964.php"
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "url": "{{URL}}",
+  "formats": ["markdown"],
+  "waitFor": 10000,
+  "actions": [
+    {
+      "type": "wait",
+      "milliseconds": 4000
+    },
+    {
+      "type": "executeJavascript",
+      "script": "const el = document.querySelector('.checkbox > div'); if (el) el.click();"
+    },
+    {
+      "type": "wait",
+      "milliseconds": 3000
+    },
+    {
+      "type": "scrape"
+    },
+    {
+      "type": "screenshot",
+      "fullPage": true
+    }
+  ]
+}

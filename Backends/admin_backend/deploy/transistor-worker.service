@@ -1,0 +1,75 @@
+# =====================================================================
+# Transistor admin worker — systemd unit (A2 job queue)
+# =====================================================================
+# Runs the DB-backed job-queue worker (app/worker.py) as its own process,
+# beside the uvicorn web service, on the VPS. One worker = jobs serialize
+# through a single process, so concurrency is capped by worker count, not
+# admin count.
+#
+# INSTALL (on the VPS, as root or with sudo):
+#   1. Edit the placeholders below (User, WorkingDirectory, paths, EnvironmentFile).
+#   2. Copy to the systemd unit dir:
+#        sudo cp transistor-worker.service /etc/systemd/system/transistor-worker.service
+#   3. Reload + enable + start:
+#        sudo systemctl daemon-reload
+#        sudo systemctl enable --now transistor-worker
+#   4. Check it:
+#        systemctl status transistor-worker
+#        journalctl -u transistor-worker -f      # live logs
+#
+# The worker is safe to restart any time — in-flight jobs live in Postgres
+# (pipeline.pipeline_jobs), and the reaper requeues anything a killed worker
+# abandoned. Restart with:  sudo systemctl restart transistor-worker
+# =====================================================================
+
+[Unit]
+Description=Transistor admin pipeline worker (A2 job queue)
+# Start after network is up. Supabase/Postgres is remote, so there is no local
+# DB dependency to order against. If you later run a local Redis (A5), add it here.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+
+# --- EDIT THESE ------------------------------------------------------
+# The unix user that owns the code and venv (NOT root for a long-running service).
+User=transistor
+Group=transistor
+
+# Absolute path to the admin_backend directory (where app/ lives).
+WorkingDirectory=/opt/transistor/Backends/admin_backend
+
+# Load the same environment the web service uses (SUPABASE_URL, keys, GEMINI keys,
+# YOUTUBE keys, etc.). Point this at your existing .env / env file.
+EnvironmentFile=/opt/transistor/Backends/admin_backend/.env
+
+# Absolute path to the venv's python, then the worker module.
+# The worker is started via -m so package-relative imports (app.*) resolve.
+ExecStart=/opt/transistor/Backends/admin_backend/.venv/bin/python -m app.worker
+# ---------------------------------------------------------------------
+
+# Restart policy: keep the worker alive across crashes.
+Restart=always
+RestartSec=5
+
+# Give the worker time to finish the current job on stop before SIGKILL.
+# app/worker.py handles SIGTERM: it stops claiming and drains the in-flight job.
+# Set this comfortably above your longest single job (Run A timeout ~180s, plus
+# retries/backoff). 600s is a safe default; raise if your jobs run longer.
+TimeoutStopSec=600
+KillSignal=SIGTERM
+
+# Logging goes to the journal (view with journalctl -u transistor-worker).
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=transistor-worker
+
+# --- Light hardening (optional but recommended) ----------------------
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+# ---------------------------------------------------------------------
+
+[Install]
+WantedBy=multi-user.target

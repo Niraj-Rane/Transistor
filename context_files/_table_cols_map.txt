@@ -1,0 +1,1102 @@
+=== public.brands ===
+  brand_id SERIAL PRIMARY KEY,
+  brand_name VARCHAR(100) NOT NULL UNIQUE,
+  official_website VARCHAR(255),
+  country VARCHAR(50),
+  logo_url VARCHAR(255),
+  founded_year INTEGER,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+=== mobile_specs.chipsets ===
+  chipset_id SERIAL PRIMARY KEY,
+  chipset_name VARCHAR(100) NOT NULL UNIQUE,
+  cpu_architecture VARCHAR(50),  -- e.g., "ARMv9", "ARMv8.2"
+  fabrication_node SMALLINT,  -- in nanometers (7, 5, 4, 3, etc.)
+  number_of_cores SMALLINT,
+  cpu_high_performance VARCHAR(50),  -- e.g., "1x Cortex-X4 @ 3.3GHz"
+  cpu_performance_cores VARCHAR(100),  -- e.g., "3x Cortex-A720 @ 3.15GHz"
+  cpu_efficiency_cores VARCHAR(100),  -- e.g., "4x Cortex-A520 @ 2.27GHz"
+  cpu_clock_speed DECIMAL(5,2),  -- in GHz (e.g., 3.36)
+  gpu_name VARCHAR(100),
+  gpu_architecture VARCHAR(50),
+  gpu_unit_count SMALLINT,
+  gpu_unit_type VARCHAR(50),  -- e.g., "cores", "execution units"
+  gpu_clock_speed DECIMAL(6,2),  -- in MHz (e.g., 900.00)
+  npu_details VARCHAR(255),
+  npu_tops DECIMAL(6,2),  -- NULL if no NPU
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+=== mobile_specs.phones ===
+  model_id SERIAL PRIMARY KEY,
+  brand_id INTEGER NOT NULL,
+  chipset_id INTEGER,  -- Can be NULL if chipset info unknown
+  model_name VARCHAR(150) NOT NULL,
+  launch_date DATE,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  FOREIGN KEY (brand_id)
+  REFERENCES public.brands(brand_id)
+  ON DELETE RESTRICT   -- Can't delete brand if phones exist
+  ON UPDATE CASCADE,      -- If brand_id changes, update here too
+  FOREIGN KEY (chipset_id)
+  REFERENCES mobile_specs.chipsets(chipset_id)
+  ON DELETE SET NULL      -- If chipset deleted, set to NULL
+  ON UPDATE CASCADE,
+=== mobile_specs.lookup_ram_types ===
+  ram_type_id SERIAL PRIMARY KEY,
+  ram_type VARCHAR(30) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_storage_types ===
+  storage_type_id SERIAL PRIMARY KEY,
+  storage_type VARCHAR(30) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.variant ===
+  variant_id SERIAL PRIMARY KEY,
+  model_id INTEGER NOT NULL,
+  ram_capacity SMALLINT,
+  ram_type_id INTEGER,
+  ram_frequency DECIMAL(4,2),  -- in GHz
+  virtual_ram_availability BOOLEAN DEFAULT FALSE,
+  virtual_ram_size SMALLINT,  -- in GB
+  storage_capacity SMALLINT,  -- in GB
+  storage_type_id INTEGER,
+  expandable_storage BOOLEAN DEFAULT FALSE,
+  launch_price DECIMAL(10,2),  -- in ₹
+  is_base_variant BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (ram_type_id)
+  REFERENCES mobile_specs.lookup_ram_types(ram_type_id)
+  ON DELETE SET NULL
+  ON UPDATE CASCADE,
+  FOREIGN KEY (storage_type_id)
+  REFERENCES mobile_specs.lookup_storage_types(storage_type_id)
+  ON DELETE SET NULL
+=== mobile_specs.lookup_panel_types ===
+  panel_type_id SERIAL PRIMARY KEY,
+  panel_type VARCHAR(50) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_screen_shapes ===
+  shape_id SERIAL PRIMARY KEY,
+  shape_name VARCHAR(50) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_glass_protection ===
+  protection_id SERIAL PRIMARY KEY,
+  protection_name VARCHAR(100) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_display_features ===
+  feature_id SERIAL PRIMARY KEY,
+  feature_name VARCHAR(100) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.phone_displays ===
+  display_id SERIAL PRIMARY KEY,
+  model_id INTEGER NOT NULL,
+  display_type VARCHAR(20) NOT NULL,  -- 'Main', 'Cover', 'Inner', 'Outer', 'Secondary'
+  display_position VARCHAR(20),   -- 'Primary', 'Secondary', 'Tertiary' (for tri-folds)
+  panel_type_id INTEGER,
+  size_inch DECIMAL(4,2),
+  resolution_height_px SMALLINT,
+  resolution_width_px SMALLINT,
+  aspect_ratio VARCHAR(20),
+  ppi SMALLINT,
+  colour_depth SMALLINT,
+  refresh_rate SMALLINT,
+  brightness_hbm SMALLINT,
+  brightness_peak SMALLINT,
+  pwm_frequency INTEGER,
+  screen_to_body_ratio DECIMAL(4,2),
+  shape_id INTEGER,
+  protection_id INTEGER,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (panel_type_id)
+=== mobile_specs.phone_display_features ===
+  display_id INTEGER NOT NULL,
+  feature_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (display_id, feature_id),
+  FOREIGN KEY (display_id)
+  REFERENCES mobile_specs.phone_displays(display_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (feature_id)
+  REFERENCES mobile_specs.lookup_display_features(feature_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+=== mobile_specs.body_features ===
+  body_id SERIAL PRIMARY KEY,
+  model_id INTEGER NOT NULL UNIQUE,
+  length DECIMAL(5,2),  -- in mm (e.g., 159.90)
+  breadth DECIMAL(5,2),  -- in mm (e.g., 76.70)
+  height DECIMAL(5,2),   -- in mm (e.g., 8.25)
+  length_folded DECIMAL(5,2),
+  breadth _folded DECIMAL(5,2),
+  height _folded DECIMAL(5,2),
+  weight DECIMAL(6,2),   -- in grams (e.g., 221.00)
+  build TEXT,  -- "Glass front (Gorilla Glass Victus 2), aluminum frame, glass back"
+  buttons TEXT,  -- "Power button (Right), Volume rocker (Right), Action button (Left)"
+  colors TEXT CHECK (length(trim(colors)) > 0),  -- "Black Titanium, White Titanium, Blue Titanium, Natural Tita
+  has_stylus BOOLEAN DEFAULT FALSE,
+  stylus_features TEXT,  -- "S Pen included, 4096 pressure levels, Air Actions"
+  other_features TEXT,  -- "Foldable hinge, MagSafe compatible, Ceramic Shield"
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+=== mobile_specs.lookup_cable_types ===
+  cable_type_id SERIAL PRIMARY KEY,
+  cable_type VARCHAR(50) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_battery_types ===
+  battery_type_id SERIAL PRIMARY KEY,
+  battery_type VARCHAR(50) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_charger_technologies ===
+  technology_id SERIAL PRIMARY KEY,
+  technology_name VARCHAR(50) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_wireless_charging_standards ===
+  wireless_standard_id SERIAL PRIMARY KEY,
+  standard_name VARCHAR(50) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_proprietary_charging ===
+  proprietary_id SERIAL PRIMARY KEY,
+  technology_name VARCHAR(100) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.charging_specs ===
+  charging_id SERIAL PRIMARY KEY,
+  model_id INTEGER NOT NULL UNIQUE,
+  battery_capacity SMALLINT,  -- in mAh
+  battery_type_id INTEGER,
+  charging_voltage DECIMAL(4,2),  -- in Volts
+  charging_ampere DECIMAL(4,2),   -- in Amps
+  charging_power SMALLINT,  -- in Watts
+  cable_type_id INTEGER,
+  proprietary_charging_id INTEGER,  -- Brand-specific tech (VOOC, HyperCharge)
+  charger_in_box BOOLEAN NOT NULL DEFAULT TRUE,
+  wireless_charging BOOLEAN DEFAULT FALSE,
+  wireless_charging_power SMALLINT,  -- in Watts
+  wireless_charging_standard_id INTEGER,
+  reverse_wireless_charging BOOLEAN DEFAULT FALSE,
+  reverse_wireless_charging_power SMALLINT,  -- in Watts
+  battery_and_charging_features TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (battery_type_id)
+  REFERENCES mobile_specs.lookup_battery_types(battery_type_id)
+  ON DELETE SET NULL
+=== mobile_specs.phone_charger_technologies ===
+  model_id INTEGER NOT NULL,
+  technology_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, technology_id),
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (technology_id)
+  REFERENCES mobile_specs.lookup_charger_technologies(technology_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+=== mobile_specs.lookup_audio_codecs ===
+  codec_id SERIAL PRIMARY KEY,
+  codec_name VARCHAR(40) NOT NULL UNIQUE,
+  codec_type VARCHAR(30) NOT NULL,  -- 'Standard (Lossy)', 'High-Res (Lossless)', 'Bluetooth (Wireless)', 'Surro
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  codec_type IN (
+  'Standard (Lossy)',
+  'High-Res (Lossless)',
+  'Bluetooth (Wireless)',
+  'Surround/Spatial',
+  'Specialized/Legacy'
+  )
+  )
+=== mobile_specs.audio ===
+  audio_id SERIAL PRIMARY KEY,
+  model_id INTEGER NOT NULL UNIQUE,
+  speaker_count SMALLINT,
+  speaker_positions TEXT,  -- "Bottom firing, Earpiece (stereo setup)"
+  microphone_count SMALLINT,
+  microphone_positions TEXT,  -- "Bottom, Top (noise cancellation)"
+  has_3_5mm_jack BOOLEAN NOT NULL DEFAULT FALSE,
+  audio_features TEXT,  -- "Dolby Atmos, Stereo speakers, Hi-Res audio certified"
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+=== mobile_specs.phone_audio_codecs ===
+  model_id INTEGER NOT NULL,
+  codec_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, codec_id),
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (codec_id)
+  REFERENCES mobile_specs.lookup_audio_codecs(codec_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+=== mobile_specs.lookup_sensors ===
+  sensor_id SERIAL PRIMARY KEY,
+  sensor_name VARCHAR(50) NOT NULL,
+  sensor_category VARCHAR(30) NOT NULL,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  sensor_category IN (
+  'Motion',
+  'Position',
+  'Environmental',
+  'Optical',
+  'Health',
+  'Other'
+  )
+  )
+=== mobile_specs.sensors ===
+  model_id INTEGER PRIMARY KEY,
+  fingerprint_sensor VARCHAR(100) CHECK (fingerprint_sensor IS NULL OR length(trim(fingerprint_sensor)) > 0),  -
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+=== mobile_specs.phone_sensors ===
+  model_id INTEGER NOT NULL,
+  sensor_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, sensor_id),
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (sensor_id)
+  REFERENCES mobile_specs.lookup_sensors(sensor_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+=== mobile_specs.lookup_wifi_standards ===
+  wifi_id SERIAL PRIMARY KEY,
+  wifi_standard VARCHAR(50) NOT NULL UNIQUE,
+  default_bands VARCHAR(50),  -- "2.4GHz", "2.4GHz, 5GHz", "2.4GHz, 5GHz, 6GHz"
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_bluetooth_versions ===
+  bluetooth_id SERIAL PRIMARY KEY,
+  bluetooth_version VARCHAR(10) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_usb_standards ===
+  usb_id SERIAL PRIMARY KEY,
+  usb_standard VARCHAR(50) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_wifi_technologies ===
+  wifi_tech_id SERIAL PRIMARY KEY,
+  technology_name VARCHAR(50) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_location_services ===
+  location_id SERIAL PRIMARY KEY,
+  location_system VARCHAR(50) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_usb_features ===
+  feature_id SERIAL PRIMARY KEY,
+  feature_name VARCHAR(50) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.connectivity ===
+  connectivity_id SERIAL PRIMARY KEY,
+  model_id INTEGER NOT NULL UNIQUE,
+  wifi_id INTEGER,
+  bluetooth_id INTEGER,
+  usb_id INTEGER,
+  nfc BOOLEAN DEFAULT FALSE,
+  uwb BOOLEAN DEFAULT FALSE,
+  ir_blaster BOOLEAN DEFAULT FALSE,
+  wifi_hotspot BOOLEAN DEFAULT TRUE,  -- NEW: Most phones support hotspot
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (wifi_id)
+  REFERENCES mobile_specs.lookup_wifi_standards(wifi_id)
+  ON DELETE SET NULL
+  ON UPDATE CASCADE,
+  FOREIGN KEY (bluetooth_id)
+  REFERENCES mobile_specs.lookup_bluetooth_versions(bluetooth_id)
+  ON DELETE SET NULL
+  ON UPDATE CASCADE,
+  FOREIGN KEY (usb_id)
+  REFERENCES mobile_specs.lookup_usb_standards(usb_id)
+=== mobile_specs.phone_wifi_technologies ===
+  model_id INTEGER NOT NULL,
+  wifi_tech_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, wifi_tech_id),
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (wifi_tech_id)
+  REFERENCES mobile_specs.lookup_wifi_technologies(wifi_tech_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+=== mobile_specs.phone_location_services ===
+  model_id INTEGER NOT NULL,
+  location_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, location_id),
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (location_id)
+  REFERENCES mobile_specs.lookup_location_services(location_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+=== mobile_specs.phone_usb_features ===
+  model_id INTEGER NOT NULL,
+  feature_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, feature_id),
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (feature_id)
+  REFERENCES mobile_specs.lookup_usb_features(feature_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+=== mobile_specs.lookup_sim_configurations ===
+  sim_config_id SERIAL PRIMARY KEY,
+  configuration_name VARCHAR(100) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_cellular_features ===
+  feature_id SERIAL PRIMARY KEY,
+  feature_name VARCHAR(100) NOT NULL UNIQUE,
+  category VARCHAR(50) NOT NULL,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_network_bands ===
+  band_id SERIAL PRIMARY KEY,
+  band_name VARCHAR(10) NOT NULL UNIQUE,
+  network_type VARCHAR(5) NOT NULL,
+  duplex_mode VARCHAR(5) NOT NULL,
+  frequency_mhz INTEGER,
+  frequency_category VARCHAR(20),
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.network ===
+  network_id SERIAL PRIMARY KEY,
+  model_id INTEGER NOT NULL UNIQUE,
+  number_of_sims SMALLINT,
+  esim_support BOOLEAN DEFAULT FALSE,
+  sim_config_id INTEGER,
+  sim_tray_position VARCHAR(50),
+  bands_2g TEXT DEFAULT 'GSM: B2/B3/B5/B8',
+  bands_3g TEXT DEFAULT 'UMTS/WCDMA: B1/B2/B4/B5/B8',
+  volte BOOLEAN DEFAULT TRUE,
+  vo5g BOOLEAN DEFAULT FALSE,
+  vowifi BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (sim_config_id)
+  REFERENCES mobile_specs.lookup_sim_configurations(sim_config_id)
+  ON DELETE SET NULL
+  ON UPDATE CASCADE,
+=== mobile_specs.phone_network_bands ===
+  model_id INTEGER NOT NULL,
+  band_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, band_id),
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (band_id)
+  REFERENCES mobile_specs.lookup_network_bands(band_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+=== mobile_specs.phone_cellular_features ===
+  model_id INTEGER NOT NULL,
+  feature_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, feature_id),
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE,
+  FOREIGN KEY (feature_id)
+  REFERENCES mobile_specs.lookup_cellular_features(feature_id)
+  ON DELETE RESTRICT
+=== mobile_specs.lookup_rear_camera_setup ===
+  rear_setup_id SERIAL PRIMARY KEY,
+  setup_name VARCHAR(20) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_rear_camera_island_shape ===
+  island_shape_id SERIAL PRIMARY KEY,
+  shape_name VARCHAR(50) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_rear_camera_island_position ===
+  island_position_id SERIAL PRIMARY KEY,
+  position_name VARCHAR(30) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_front_camera_setup ===
+  front_setup_id SERIAL PRIMARY KEY,
+  setup_name VARCHAR(20) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_front_camera_shape ===
+  camera_shape_id SERIAL PRIMARY KEY,
+  shape_name VARCHAR(50) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_front_camera_position ===
+  camera_position_id SERIAL PRIMARY KEY,
+  position_name VARCHAR(30) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_flash_types ===
+  flash_id SERIAL PRIMARY KEY,
+  flash_type VARCHAR(50) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.camera_overview ===
+  camera_overview_id SERIAL PRIMARY KEY,
+  model_id INTEGER NOT NULL UNIQUE,
+  rear_camera_setup_id INTEGER,
+  rear_camera_island_shape_id INTEGER,
+  rear_camera_island_position_id INTEGER,
+  front_camera_setup_id INTEGER,
+  front_camera_shape_id INTEGER,
+  front_camera_position_id INTEGER,
+  flash_id INTEGER,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (rear_camera_setup_id)
+  REFERENCES mobile_specs.lookup_rear_camera_setup(rear_setup_id)
+  ON DELETE SET NULL
+  ON UPDATE CASCADE,
+  FOREIGN KEY (rear_camera_island_shape_id)
+  REFERENCES mobile_specs.lookup_rear_camera_island_shape(island_shape_id)
+  ON DELETE SET NULL
+  ON UPDATE CASCADE,
+  FOREIGN KEY (rear_camera_island_position_id)
+  REFERENCES mobile_specs.lookup_rear_camera_island_position(island_position_id)
+=== mobile_specs.lookup_lens_types ===
+  lens_type_id SERIAL PRIMARY KEY,
+  lens_type VARCHAR(30) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_autofocus_types ===
+  autofocus_id SERIAL PRIMARY KEY,
+  autofocus_type VARCHAR(50) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_stabilization_types ===
+  stabilization_id SERIAL PRIMARY KEY,
+  stabilization_type VARCHAR(30) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.camera_lens_specs ===
+  lens_id SERIAL PRIMARY KEY,
+  model_id INTEGER NOT NULL,
+  lens_type_id INTEGER,
+  sensor_model VARCHAR(100),  -- "Sony IMX989", "Samsung ISOCELL GN3"
+  sensor_type VARCHAR(100),   -- "CMOS", "BSI CMOS", "Stacked CMOS"
+  megapixels DECIMAL(4,1),  -- 200.0 MP, 50.0 MP, 12.0 MP
+  sensor_size_denominator DECIMAL(5,2),  -- 1.33, 1.56 (for UI display as "1/1.33")
+  sensor_size_decimal DECIMAL(6,4),      -- 0.7518, 0.6410 (for sorting - bigger sensor)
+  pixel_size DECIMAL(3,2),  -- in micrometers (μm) e.g., 2.40, 1.22
+  aperture DECIMAL(3,1),  -- f/1.8 = 1.8, f/2.4 = 2.4 (lower is better)
+  focal_length SMALLINT,  -- in mm (24, 50, 200)
+  fov SMALLINT,  -- Field of View in degrees (120, 85, 23)
+  digital_zoom_capacity DECIMAL(4,1),  -- 100x, 200x
+  optical_zoom_capacity DECIMAL(4,1),  -- 3x, 5x, 10x (for telephoto/periscope)
+  autofocus_type_id INTEGER,
+  is_macro_capable BOOLEAN DEFAULT FALSE,
+  lens_features TEXT,  -- "Quad Pixel Binning, Telemacro mode, Zeiss T* coating"
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (lens_type_id)
+  REFERENCES mobile_specs.lookup_lens_types(lens_type_id)
+=== mobile_specs.lens_stabilization ===
+  lens_id INTEGER NOT NULL,
+  stabilization_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (lens_id, stabilization_id),
+  FOREIGN KEY (lens_id)
+  REFERENCES mobile_specs.camera_lens_specs(lens_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (stabilization_id)
+  REFERENCES mobile_specs.lookup_stabilization_types(stabilization_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+=== mobile_specs.lookup_camera_features ===
+  feature_id SERIAL PRIMARY KEY,
+  feature_name VARCHAR(100) NOT NULL UNIQUE,  -- Standardized name: "Low-Light Photography"
+  category VARCHAR(50) NOT NULL,              -- Main grouping
+  subcategory VARCHAR(50),                     -- Fine-grained grouping
+  description TEXT,
+  feature_type VARCHAR(15) NOT NULL CHECK (feature_type IN ('Photography', 'Videography', 'Both')),
+  is_ai_powered BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_feature_aliases ===
+  alias_id SERIAL PRIMARY KEY,
+  feature_id INTEGER NOT NULL,
+  brand_alias VARCHAR(100) NOT NULL,          -- "Nightography", "Night Sight"
+  brand_id INTEGER,                            -- Optional: links to brands table
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  FOREIGN KEY (feature_id)
+  REFERENCES mobile_specs.lookup_camera_features(feature_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (brand_id)
+  REFERENCES public.brands(brand_id)
+  ON DELETE SET NULL
+  ON UPDATE CASCADE
+=== mobile_specs.phone_camera_features ===
+  model_id INTEGER NOT NULL,
+  feature_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, feature_id),
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (feature_id)
+  REFERENCES mobile_specs.lookup_camera_features(feature_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+=== mobile_specs.lookup_os_versions ===
+  os_id SERIAL PRIMARY KEY,
+  os_name VARCHAR(50) NOT NULL UNIQUE,
+  os_family VARCHAR(20) NOT NULL,  -- "Android", "iOS", "HarmonyOS", "Custom"
+  version_number DECIMAL(4,1),  -- 15.0, 18.1, etc.
+  release_date DATE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+=== mobile_specs.lookup_ui_skins ===
+  ui_skin_id SERIAL PRIMARY KEY,
+  ui_skin_name VARCHAR(50) NOT NULL UNIQUE,
+  brand_id INTEGER,  -- Optional: link to brand
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  FOREIGN KEY (brand_id)
+  REFERENCES public.brands(brand_id)
+  ON DELETE SET NULL
+  ON UPDATE CASCADE
+=== mobile_specs.lookup_biometric_types ===
+  biometric_id SERIAL PRIMARY KEY,
+  biometric_name VARCHAR(50) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_unlock_methods ===
+  unlock_method_id SERIAL PRIMARY KEY,
+  method_name VARCHAR(50) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_security_features ===
+  security_feature_id SERIAL PRIMARY KEY,
+  feature_name VARCHAR(100) NOT NULL UNIQUE,
+  brand_id INTEGER,  -- Optional: brand-specific features
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  FOREIGN KEY (brand_id)
+  REFERENCES public.brands(brand_id)
+  ON DELETE SET NULL
+  ON UPDATE CASCADE
+=== mobile_specs.os_and_security ===
+  os_security_id SERIAL PRIMARY KEY,
+  model_id INTEGER NOT NULL UNIQUE,
+  os_id INTEGER,
+  ui_skin_id INTEGER,
+  os_update_years SMALLINT NOT NULL DEFAULT 0,  -- Years of major OS updates
+  security_update_years SMALLINT,  -- Years of security patches
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (os_id)
+  REFERENCES mobile_specs.lookup_os_versions(os_id)
+  ON DELETE SET NULL
+  ON UPDATE CASCADE,
+  FOREIGN KEY (ui_skin_id)
+  REFERENCES mobile_specs.lookup_ui_skins(ui_skin_id)
+  ON DELETE SET NULL
+  ON UPDATE CASCADE,
+=== mobile_specs.phone_biometrics ===
+  model_id INTEGER NOT NULL,
+  biometric_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, biometric_id),
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (biometric_id)
+  REFERENCES mobile_specs.lookup_biometric_types(biometric_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+=== mobile_specs.phone_unlock_methods ===
+  model_id INTEGER NOT NULL,
+  unlock_method_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, unlock_method_id),
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (unlock_method_id)
+  REFERENCES mobile_specs.lookup_unlock_methods(unlock_method_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+=== mobile_specs.phone_security_features ===
+  model_id INTEGER NOT NULL,
+  security_feature_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, security_feature_id),
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (security_feature_id)
+  REFERENCES mobile_specs.lookup_security_features(security_feature_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+=== mobile_specs.lookup_ip_ratings ===
+  ip_rating_id SERIAL PRIMARY KEY,
+  dust_protection SMALLINT NULL,  -- First digit (0-6)
+  water_protection SMALLINT NULL,  -- Second digit (0-9)
+  has_k_rating BOOLEAN NOT NULL DEFAULT FALSE,
+  rating_name VARCHAR(10) NOT NULL UNIQUE,  -- "IP68", "IP69"
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  (
+  (SUBSTRING(rating_name FROM 3 FOR 1) = 'X' AND dust_protection IS NULL)
+  OR
+  (SUBSTRING(rating_name FROM 3 FOR 1) <> 'X' AND dust_protection IS NOT NULL)
+  )
+  AND
+  (
+  (SUBSTRING(rating_name FROM 4 FOR 1) = 'X' AND water_protection IS NULL)
+  OR
+  (SUBSTRING(rating_name FROM 4 FOR 1) <> 'X' AND water_protection IS NOT NULL)
+  )
+  )
+=== mobile_specs.lookup_widevine_levels ===
+  widevine_level_id SERIAL PRIMARY KEY,
+  level_name VARCHAR(5) NOT NULL UNIQUE,  -- "L1", "L2", "L3"
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+=== mobile_specs.lookup_video_certifications ===
+  video_cert_id SERIAL PRIMARY KEY,
+  certification_name VARCHAR(100) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_audio_certifications ===
+  audio_cert_id SERIAL PRIMARY KEY,
+  certification_name VARCHAR(100) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.certifications ===
+  certification_id SERIAL PRIMARY KEY,
+  model_id INTEGER NOT NULL UNIQUE,
+  sar_head DECIMAL(3,2),  -- W/kg (e.g., 0.99, 1.23)
+  sar_body DECIMAL(3,2),  -- W/kg (e.g., 0.85, 1.15)
+  widevine_support BOOLEAN DEFAULT FALSE,
+  widevine_level_id INTEGER,    -- FK to widevine levels (only if widevine_support = TRUE)
+  bis_certification BOOLEAN DEFAULT FALSE,
+  other_certifications TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (widevine_level_id)
+  REFERENCES mobile_specs.lookup_widevine_levels(widevine_level_id)
+  ON DELETE SET NULL
+  ON UPDATE CASCADE,
+  (widevine_support = FALSE AND widevine_level_id IS NULL) OR
+  (widevine_support = TRUE)
+  )
+=== mobile_specs.phone_ip_ratings ===
+  model_id INTEGER NOT NULL,
+  ip_rating_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, ip_rating_id),
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (ip_rating_id)
+  REFERENCES mobile_specs.lookup_ip_ratings(ip_rating_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+=== mobile_specs.phone_video_certifications ===
+  model_id INTEGER NOT NULL,
+  video_cert_id INTEGER NOT NULL,
+  PRIMARY KEY (model_id, video_cert_id),
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (video_cert_id)
+  REFERENCES mobile_specs.lookup_video_certifications(video_cert_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+=== mobile_specs.phone_audio_certifications ===
+  model_id INTEGER NOT NULL,
+  audio_cert_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, audio_cert_id),
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (audio_cert_id)
+  REFERENCES mobile_specs.lookup_audio_certifications(audio_cert_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+=== mobile_specs.lookup_ai_systems ===
+  ai_system_id SERIAL PRIMARY KEY,
+  system_name VARCHAR(50) NOT NULL UNIQUE,
+  brand_id INTEGER,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  FOREIGN KEY (brand_id)
+  REFERENCES public.brands(brand_id)
+  ON DELETE SET NULL
+  ON UPDATE CASCADE
+=== mobile_specs.lookup_ai_processing_types ===
+  processing_type_id SERIAL PRIMARY KEY,
+  processing_type VARCHAR(30) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_ai_features ===
+  ai_feature_id SERIAL PRIMARY KEY,
+  feature_name VARCHAR(100) NOT NULL UNIQUE,
+  category VARCHAR(50) NOT NULL,
+  description TEXT,
+  requires_internet BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  'AI Core Features',
+  'AI Camera Features',
+  'AI Photo Features',
+  'AI Display Features',
+  'AI Battery Features',
+  'AI Performance Features',
+  'AI Audio Features',
+  'AI System Features'
+  ))
+=== mobile_specs.lookup_ai_feature_aliases ===
+  alias_id SERIAL PRIMARY KEY,
+  ai_feature_id INTEGER NOT NULL,
+  brand_alias VARCHAR(100) NOT NULL,
+  brand_id INTEGER,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  FOREIGN KEY (ai_feature_id)
+  REFERENCES mobile_specs.lookup_ai_features(ai_feature_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (brand_id)
+  REFERENCES public.brands(brand_id)
+  ON DELETE SET NULL
+  ON UPDATE CASCADE,
+=== mobile_specs.ai_capabilities ===
+  ai_capability_id SERIAL PRIMARY KEY,
+  model_id INTEGER NOT NULL UNIQUE,
+  ai_system_id INTEGER,  -- Proprietary AI name
+  processing_type_id INTEGER,  -- On-device, Cloud, Hybrid
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (ai_system_id)
+  REFERENCES mobile_specs.lookup_ai_systems(ai_system_id)
+  ON DELETE SET NULL
+  ON UPDATE CASCADE,
+  FOREIGN KEY (processing_type_id)
+  REFERENCES mobile_specs.lookup_ai_processing_types(processing_type_id)
+  ON DELETE SET NULL
+  ON UPDATE CASCADE
+=== mobile_specs.phone_ai_features ===
+  model_id INTEGER NOT NULL,
+  ai_feature_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, ai_feature_id),
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (ai_feature_id)
+  REFERENCES mobile_specs.lookup_ai_features(ai_feature_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+=== mobile_specs.lookup_extra_features ===
+  extra_feature_id SERIAL PRIMARY KEY,
+  feature_name VARCHAR(100) NOT NULL UNIQUE,
+  category VARCHAR(50) NOT NULL,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  'Ecosystem & Connectivity',
+  'Gestures & Controls',
+  'Display & Screen',
+  'Services & Subscriptions',
+  'Charging Features',
+  'Hardware Features',
+  'Productivity',
+  'UI Customization',
+  'Ecosystem Integration',
+  'Other Features'
+  ))
+=== mobile_specs.lookup_extra_feature_aliases ===
+  alias_id SERIAL PRIMARY KEY,
+  extra_feature_id INTEGER NOT NULL,
+  brand_alias VARCHAR(100) NOT NULL,
+  brand_id INTEGER,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  FOREIGN KEY (extra_feature_id)
+  REFERENCES mobile_specs.lookup_extra_features(extra_feature_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (brand_id)
+  REFERENCES public.brands(brand_id)
+  ON DELETE SET NULL
+  ON UPDATE CASCADE,
+=== mobile_specs.phone_extra_features ===
+  model_id INTEGER NOT NULL,
+  extra_feature_id INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, extra_feature_id),
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (extra_feature_id)
+  REFERENCES mobile_specs.lookup_extra_features(extra_feature_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
+=== mobile_specs.lookup_box_items ===
+  box_item_id SERIAL PRIMARY KEY,
+  item_name VARCHAR(50) NOT NULL UNIQUE,
+  category VARCHAR(30) NOT NULL,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  'Essential',
+  'Charging Accessories',
+  'Protective Accessories',
+  'Documentation',
+  'Premium Extras',
+  'Other'
+  ))
+=== mobile_specs.phone_box_contents ===
+  model_id INTEGER NOT NULL,
+  box_item_id INTEGER NOT NULL,
+  item_specification VARCHAR(150),  -- Details: "120W", "Type C-C", "Transparent", etc.
+  quantity SMALLINT DEFAULT 1,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  PRIMARY KEY (model_id, box_item_id),
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (box_item_id)
+  REFERENCES mobile_specs.lookup_box_items(box_item_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+=== mobile_specs.lookup_image_types ===
+  image_type_id SERIAL PRIMARY KEY,
+  image_type_name VARCHAR(50) NOT NULL UNIQUE,
+  category VARCHAR(30) NOT NULL,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  'Product Views',
+  'Feature Highlights',
+  'Marketing',
+  'Technical'
+  ))
+=== mobile_specs.images ===
+  image_id SERIAL PRIMARY KEY,
+  model_id INTEGER NOT NULL,
+  cdn_url VARCHAR(500) NOT NULL,
+  image_type_id INTEGER NOT NULL,
+  color VARCHAR(100),  -- Must match a color from body_features.colors
+  is_primary BOOLEAN DEFAULT FALSE,
+  display_order SMALLINT,  -- For sorting images in galleries
+  alt_text VARCHAR(200),  -- For accessibility
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (image_type_id)
+  REFERENCES mobile_specs.lookup_image_types(image_type_id)
+  ON DELETE RESTRICT
+  ON UPDATE CASCADE,
+=== mobile_specs.lookup_video_types ===
+  video_type_id SERIAL PRIMARY KEY,
+  type_name VARCHAR(50) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+=== mobile_specs.lookup_youtube_channels ===
+  channel_id SERIAL PRIMARY KEY,
+  channel_name VARCHAR(100) NOT NULL,
+  channel_url VARCHAR(255) NOT NULL UNIQUE,
+  subscriber_count INTEGER,  -- Optional: for sorting by popularity
+  verified BOOLEAN DEFAULT FALSE,
+  country VARCHAR(50),
+  language VARCHAR(30),
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW(),
+=== mobile_specs.youtube_videos ===
+  video_id SERIAL PRIMARY KEY,
+  model_id INTEGER NOT NULL,
+  video_type_id INTEGER NOT NULL,
+  channel_id INTEGER NOT NULL,
+  youtube_video_id VARCHAR(20) NOT NULL UNIQUE,  -- The "dQw4w9WgXcQ" part of YouTube URL
+  video_title VARCHAR(200) NOT NULL,
+  video_description TEXT,
+  thumbnail_url VARCHAR(500),
+  duration_seconds INTEGER,  -- Video length in seconds
+  published_date DATE NOT NULL,
+  view_count INTEGER,
+  like_count INTEGER,
+  is_featured BOOLEAN DEFAULT FALSE,  -- Featured videos for preview (limit 2-3 on preview page)
+  display_order SMALLINT DEFAULT 0,  -- For custom ordering
+  is_approved BOOLEAN DEFAULT TRUE,  -- For moderation if needed
+  added_by VARCHAR(50),  -- Admin username who added the video
+  notes TEXT,  -- Internal notes about the video
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  FOREIGN KEY (model_id)
+  REFERENCES mobile_specs.phones(model_id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE,
+  FOREIGN KEY (video_type_id)
+  REFERENCES mobile_specs.lookup_video_types(video_type_id)
+TOTAL TABLES: 91
